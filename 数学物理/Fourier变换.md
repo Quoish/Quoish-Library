@@ -166,9 +166,9 @@ $$|F(-j\omega)|=|F(j\omega)|,\quad \varphi(-\omega)=-\varphi(\omega)$$
 $$g(t)=\int_{-\infty}^{t}f(\tau)\,\mathrm{d}\tau$$
 则在分布意义下
 $$G(j\omega)=\operatorname{PV}\frac{F(j\omega)}{j\omega}+\pi F(0)\delta(\omega)$$
-其中$\operatorname{PV}$表示Cauchy主值。$\delta$项记录积分结果中可能保留下来的直流分量。
+其中$\operatorname{PV}$表示Cauchy主值（是有待积分的，积分之后就是按照Cauchy主值积分）。$\delta$项记录积分结果中可能保留下来的直流分量。
 
-从Laplace变换逼近虚轴时，常用Sokhotski–Plemelj公式
+从Laplace变换逼近虚轴时，常用*Sokhotski–Plemelj公式*
 $$\boxed{\lim_{\sigma\to0^+}\frac{1}{\sigma+j(\omega-\omega_0)}=\pi\delta(\omega-\omega_0)+\operatorname{PV}\frac{1}{j(\omega-\omega_0)}}$$
 因此，不能在$e^{-\alpha t}\varepsilon(t)$的变换中直接令$\alpha=0$而忽略Dirac函数项。
 
