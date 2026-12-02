@@ -20,7 +20,6 @@ updated: 2026-10-14
 - **离散频域**：$k\Omega$，其中$k\in\mathbb{Z}$，$\Omega$为相邻频率样点的间隔；$\Omega$的具体取值由相应的周期决定。
 - **$N$点离散变换**：总观测时长为$NT$，频率间隔为$$\Omega=\frac{2\pi}{NT}$$
 - **周期函数**：在函数符号上加波浪号。$\tilde f$表示时域周期函数，$\tilde F$表示频域周期函数。
-- **相位约定**：连续时间的分析核取$e^{-j\omega t}$，合成核取$e^{j\omega t}$。
 ## 变换算子
 - **连续时间Fourier变换**：
   $$\mathcal{F}\{f(t)\}=F(j\omega),\quad \mathcal{F}^{-1}\{F(j\omega)\}=f(t)$$
