@@ -434,14 +434,24 @@ $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征
 假如特征标$\chi \in H^{\circ}\subseteq \widehat{G}$（取子集的操作，相当于离散化），那么$\forall h \in H$，$$\chi(g+h)=\chi(g)\chi(h)=\chi(g)\cdot1=\chi(g)$$因此特征标将无法区分$g$和$g+h$，这意味着它可以被定义在商群$G /H$上。
 故而$$\boxed{\widehat{G /H}\cong H^{\circ }}$$**这就是离散化对应周期化的根源**。
 对于具体的$\mathbb{R}$群如何，可以根据零化子等于1的条件计算出$$\widehat{\mathbb{R} / T\mathbb{Z}}\cong \Omega\mathbb{Z},\quad \widehat{\mathbb{R} / \Omega \mathbb{Z}}\cong T\mathbb{Z}$$其中$\Omega T=2\pi$。
-## 广义Fourier变换
+## 抽象Fourier变换
+为了引入Fourier变换，单有对偶关系还不够，我们还需要引入测度。
 设$G$是一个局部紧的Hausdorff拓扑群，采用乘法记号，对于可测集合$A\subseteq G$，定义左平移$$gA=\{ ga:a \in A \}$$可以对比[[Lie群和Lie代数#左平移与左不变矢量场]]。
 如果一个非零的正则Borel测度$\mu$满足：$$\mu(gA)=\mu(A),\quad \forall g \in G$$并且在所有紧集上取有限值，则称它为*左Haar测度*。
 另外还有*右Haar测度*，但在这里我们讨论的是Abel群，所以可以合称为Haar测度。
+可以证明：**任意局部紧 Hausdorff 拓扑群都存在左 Haar 测度，并且在相差一个正常数倍的意义下唯一。**
+对于紧群，由于整个群的测度有限，可以要求$$\mu(G)=1$$这就是归一化Haar测度，故必然是唯一的。
 
-在$G$上选取平移不变的*Haar测度*$\mu$，便可定义
-$$
-\widehat f(\chi)=\int_G f(x)\overline{\chi(x)}\,\mathrm{d}\mu(x),\qquad f\in L^1(G,\mu).
+| 群$G$                            | 对称性     | Haar测度                                                                                                            | 变换    |
+| ------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- | ----- |
+| 实数加法群$\mathbb R$                | 连续平移不变性 | Lebesgue测度$\int_{\mathbb{R}}f(t)\mathrm{d}\mu(t)=\int_{\mathbb{R}}f(t)\mathrm{d}t$                                | CFT   |
+| 整数加法群$\mathbb{Z}$               | 离散平移不变性 | 计数测度$\int_{\mathbb{Z}}f(n)\mathrm{d}\mu(n)=\sum_{n \in \mathbb{Z}}f(n)$                                           | DTFT  |
+| 单位圆群$\mathbb T$                 | 连续旋转不变性 | 归一化圆周测度$\int_{\mathbb{T}}f(\theta)\mathrm{d}\mu(\theta)=\frac{1}{2\pi}\int_{\mathbb{T}}f(\theta)\mathrm{d}\theta$ | FS    |
+| 有限循环群$\mathbb{Z}_{N}$           | 离散旋转不变性 | 归一化计数测度$\int_{\mathbb{Z}_{N}}f(n)\mathrm{d}\mu(n)=\frac{1}{N}\sum_{n\in\mathbb{Z}_{N}}f(n)$                       | DFS   |
+| 正数乘法群$\mathbb{R}_{>0}^{\times}$ | 连续伸缩不变性 | $\int_{\mathbb{R}_{>0}^{\times}}f(t)\mathrm{d}\mu(t)=\int_{\mathbb{R}_{>0}^{\times}}f(t) \frac{\mathrm{d}t}{t}$   | Melin |
+接下来便可定义抽象Fourier变换：
+>设$G$是局部紧Abel群，$\widehat{G}=\operatorname{Hom}(G,\mathbb T)$是其Pontryagin对偶群，$\chi \in \widehat{G}$是其特征标，$\mathrm{d}\mu_{G}$是与群运算相容的Haar测度，$\forall g \in G$，定义*抽象Fourier正变换*为$$
+\widehat f(\chi)=\int_G f(g)\overline{\chi(g)}\,\mathrm{d}\mu_{G}(g),\qquad f\in L^1(G,\mu).
 $$
 
 频域的Haar测度$\widehat\mu$按$\mu$配对归一化。若$\widehat f$也可积，则Fourier反演公式几乎处处成立
