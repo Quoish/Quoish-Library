@@ -433,15 +433,9 @@ $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征
 对于闭子群$H \subseteq G$，定义*零化子*为$$H^{\circ }=\{ \chi \in \widehat{G}:\forall h \in H,\chi(h)=1 \}$$
 零化子和线性空间中正交补的概念关系密切。设$V$是一个线性空间，$W$是子空间，那么其正交补定义为$$W^{\perp}=\{ v \in V|\forall w \in W,\langle v,w \rangle =0\}$$于是正交补$W^{\perp}$的对偶空间$(W^{\perp})^*$中，就充斥着形如$\langle w^{\perp},\cdot \rangle,w^{\perp}\in W^{\perp}$的泛函，它会把所有$W$中的向量都映射成0（单位元），也就是说，$(W^{\perp})^*$事实上就是相对于$W$的零化子$$(W^{\perp})^*=W^{\circ }$$
 换到局部紧Abel群也是一样的，只不过因为复数圆采用的是乘法，所以用的单位元是1而不是0。
-
-时域周期化与离散化可用同一个闭子群来描述。对闭子群$H\subseteq G$，记
-
-$$
-H^\perp=\{\chi\in\widehat G:\chi(h)=1\text{ 对所有 }h\in H\}.
-$$
-
-$H^\perp$称为$H$的*零化子*。把时域取商为$G/H$时，能在每个陪集上保持相同取值的特征标正好是$H^\perp$，即$\widehat{G/H}\cong H^\perp$。把时域限制到$H$时，每个$H$上的特征标都可从$G$延拓，两个特征标在$H$上的取值相同，当且仅当它们的比值属于$H^\perp$，因此$\widehat H\cong\widehat G/H^\perp$。取$G=\mathbb R$、$H=T\mathbb Z$，就得到$H^\perp=(2\pi/T)\mathbb Z$。
-
+假如特征标$\chi \in H^{\circ}\subseteq \widehat{G}$（取子集的操作，相当于离散化），那么$\forall h \in H$，$$\chi(g+h)=\chi(g)\chi(h)=\chi(g)\cdot1=\chi(g)$$因此特征标将无法区分$g$和$g+h$，这意味着它可以被定义在商群$G /H$上。
+故而$$\boxed{\widehat{G /H}\cong H^{\circ }}$$**这就是离散化对应周期化的根源**。
+对于具体的$\mathbb{R}$群如何，可以根据零化子等于1的条件计算出$$\widehat{\mathbb{R} / T\mathbb{Z}}\cong \Omega\mathbb{Z},\quad \widehat{\mathbb{R} / \Omega \mathbb{Z}}\cong T\mathbb{Z}$$其中$\Omega T=2\pi$。
 ## 双对偶与Fourier反演
 
 *Pontryagin对偶定理*表明，$\widehat G$仍是局部紧阿贝尔群，并且自然的取值映射是拓扑群同构
@@ -468,5 +462,3 @@ $$
 离散群可以选计数测度，积分就成为求和。连续时间变换采用$\mathrm{d}t$和$\mathrm{d}\omega/(2\pi)$；Fourier级数采用$\mathrm{d}t/T_0$和计数测度；DTFT采用计数测度和$T\,\mathrm{d}\omega/(2\pi)$；$N$点DFT采用计数测度和计数测度的$1/N$倍。各式中的归一化因子都来自这对测度的选择。
 
 特征标把时域加法变成复数乘法。代入卷积积分时，$\overline{\chi(x+y)}$可拆成$\overline{\chi(x)}\,\overline{\chi(y)}$，于是$\widehat{f*g}(\chi)=\widehat f(\chi)\widehat g(\chi)$。这与[[卷积#幺半群代数与含卷积变换之间的关系]]中变换核保运算的性质相通。
-
-参考资料见 Ngô Bảo Châu 的 [Number Theory and Harmonic Analysis](https://math.uchicago.edu/~ngo/GJ.pdf#page=40) 和 Sidney A. Morris 的 [Pontryagin Duality and the Structure of Locally Compact Abelian Groups](https://www.cambridge.org/core/books/pontryagin-duality-and-the-structure-of-locally-compact-abelian-groups/854007D98ACCC770CCD9432D3D5D68D0/listing)。
