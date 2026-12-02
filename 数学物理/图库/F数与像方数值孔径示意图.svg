@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="365" viewBox="0 0 840 365" role="img" aria-labelledby="title desc">
+  <title id="title">薄透镜的 F 数与像方数值孔径</title>
+  <desc id="desc">轴上无穷远物点发出的平行光穿过薄透镜，汇聚到后焦点。孔径光阑与透镜共面。透镜上缘、透镜中心和后焦点构成直角三角形，两直角边分别为入瞳半径 D/2 和焦距 f。后焦点处边缘光线与光轴的夹角为像方光锥半角 α′。</desc>
+  <defs>
+    <marker id="dimension" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#475569" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="363" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M365 78 L705 176 L365 274 Z" fill="#dbeafe"/>
+  <path d="M365 78 L705 176 H365 Z" fill="#bfdbfe"/>
+  <path d="M705 176 H600 A105 105 0 0 1 604.10 146.92 Z" fill="#fde68a"/>
+  <path d="M54 176 H760" stroke="#64748b" stroke-width="1.75" stroke-dasharray="8 6"/>
+  <g fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65 78 H365 L705 176 M65 274 H365 L705 176"/>
+    <path d="M153 73 L161 78 L153 83 M153 269 L161 274 L153 279"/>
+  </g>
+  <g fill="none" stroke="#0f766e" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M365 57 V295 M358 65 L365 57 L372 65 M358 287 L365 295 L372 287"/>
+    <path d="M354 78 H376 M354 274 H376"/>
+  </g>
+  <path d="M365 164 H377 V176" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <path d="M600 176 A105 105 0 0 1 604.10 146.92" fill="none" stroke="#92400e" stroke-width="2"/>
+  <circle cx="705" cy="176" r="4.75" fill="#0f172a"/>
+  <path d="M276 78 V274" fill="none" stroke="#475569" stroke-width="1.5" marker-start="url(#dimension)" marker-end="url(#dimension)"/>
+  <path d="M265 78 H287 M265 274 H287 M365 302 V331 M705 252 V331" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+  <path d="M365 323 H705" fill="none" stroke="#475569" stroke-width="1.5" marker-start="url(#dimension)" marker-end="url(#dimension)"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" fill="#0f172a">
+    <text x="65" y="54" fill="#1e40af">来自无穷远的平行光</text>
+    <text x="365" y="37" text-anchor="middle" fill="#115e59">薄透镜与孔径光阑共面</text>
+    <text x="262" y="156" text-anchor="end" fill="#334155">入瞳直径 <tspan font-style="italic">D</tspan></text>
+    <text x="391" y="143" font-size="20" fill="#1e40af"><tspan font-style="italic">D</tspan>/2</text>
+    <text x="614" y="168" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#78350f">α′</text>
+    <text x="465" y="222" fill="#1e40af">像方会聚光锥</text>
+    <text x="717" y="214">后焦点 F′</text>
+    <text x="765" y="181" fill="#475569">光轴</text>
+    <text x="535" y="350" text-anchor="middle" fill="#334155">焦距 <tspan font-style="italic">f</tspan></text>
+  </g>
+</svg>
