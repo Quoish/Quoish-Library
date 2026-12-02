@@ -428,9 +428,11 @@ $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征
 | $T\mathbb Z$           | $\mathbb R/\Omega\mathbb Z$ | $\chi_{[\omega]}(nT)=e^{j\omega nT}$ | DTFT         |
 | $\mathbb Z/N\mathbb Z$ | $\mathbb Z/N\mathbb Z$      | $\chi_{[k]}([n])=e^{j2\pi kn/N}$     | DFS          |
 
-- **时域周期化使频率离散。** 当$t$与$t+T_0$表示同一点时，$e^{j\omega t}$能在圆周上定义的条件是$e^{j\omega T_0}=1$，所以可用的频率只有$\omega=2\pi k/T_0$。
-- **时域离散化使频率周期化。** 当$t=nT$时，$\omega$与$\omega+2\pi/T$在每个时刻都给出相同的相位，因此它们给出同一个特征标。
-- **时域离散且周期时，频域只有有限个点。** 当$n$按模$N$取值时，$\omega$既只能取$2\pi k/(NT)$，又按$2\pi/T$取模，于是恰好留下$N$个不同的频率。
+时域周期化对应频率离散化、时域离散化对应频域周期化，这一规律在群论中可以用零化子来描述。
+离散化意味着从群$G$中取了一个子群$H$，周期化意味着把群$G$替换成了一个商空间$G /H$。
+对于闭子群$H \subseteq G$，定义*零化子*为$$H^{\circ }=\{ \chi \in \widehat{G}:\forall h \in H,\chi(h)=1 \}$$
+零化子和线性空间中正交补的概念关系密切。设$V$是一个线性空间，$W$是子空间，那么其正交补定义为$$W^{\perp}=\{ v \in V|\forall w \in W,\langle v,w \rangle =0\}$$于是正交补$W^{\perp}$的对偶空间$(W^{\perp})^*$中，就充斥着形如$\langle w^{\perp},\cdot \rangle,w^{\perp}\in W^{\perp}$的泛函，它会把所有$W$中的向量都映射成0（单位元），也就是说，$(W^{\perp})^*$事实上就是相对于$W$的零化子$$(W^{\perp})^*=W^{\circ }$$
+换到局部紧Abel群也是一样的，只不过因为复数圆采用的是乘法，所以用的单位元是1而不是0。
 
 时域周期化与离散化可用同一个闭子群来描述。对闭子群$H\subseteq G$，记
 
