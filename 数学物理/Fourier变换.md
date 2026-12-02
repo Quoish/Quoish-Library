@@ -398,21 +398,20 @@ $$f(\vec{r})=\int_{\mathbb{R}^d}F(\vec{k})e^{-j\vec{k}\cdot\vec{r}}\frac{\mathrm
   $$(f*g)(\vec{r})\longleftrightarrow F(\vec{k})G(\vec{k})$$
 
 # Pontryagin对偶
-
-Fourier变换把定义在时域上的信号分解成不同频率的振荡。时域上的加法决定了哪些振荡能够充当变换核，而这些振荡本身组成了频域。Pontryagin对偶把这个关系推广到局部紧阿贝尔群。
-
+Fourier变换中，时域与频域之间存在一种对偶关系，被称为*Pontryagin对偶*，这个关系可以推广到局部紧Abel群。
 ## 特征标与对偶群
-
-设$G$是局部紧阿贝尔群，群运算用加法表示。记$\mathbb T=\{z\in\mathbb C:|z|=1\}$，其群运算是复数乘法。从$G$到$\mathbb T$的连续群同态$\chi$称为*特征标*，满足
-
+设$G$是局部紧Abel群，群运算用加法表示。
+复平面上的单位圆为$\mathbb T=\{z\in\mathbb C:|z|=1\}$，其群运算是复数乘法。
+若存在从$G$到$\mathbb T$的连续群同态$\chi$，满足
 $$
-\chi(x+y)=\chi(x)\chi(y),\qquad \chi(0)=1.
+\chi(t+d)=\chi(d)\chi(t),\qquad \chi(0)=1\qquad t,d \in G
 $$
+则称$\chi$为*特征标*。
 
-因此每次平移同样的距离，特征标都会乘上同样的相位因子。以$\mathbb R$为例，$\chi_\omega(t)=e^{j\omega t}$满足$\chi_\omega(t+a)=e^{j\omega a}\chi_\omega(t)$，其中$\omega$给出相位随$t$变化的速率。
+这意味着$t$每次平移同样的距离$d$，$t$的特征标都会乘上同样的相位因子。
+以$\mathbb R$为例，其特征标为$\chi_\omega(t)=e^{j\omega t}$，满足$\chi_\omega(t+a)=e^{j\omega a}\chi_\omega(t)$，其中$\omega$给出相位随$t$变化的速率。
 
 所有特征标在逐点相乘下组成*对偶群*
-
 $$
 \widehat G=\operatorname{Hom}_{\mathrm{cts}}(G,\mathbb T),\qquad
 (\chi_1\chi_2)(x)=\chi_1(x)\chi_2(x).
