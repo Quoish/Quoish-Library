@@ -451,8 +451,8 @@ $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征
 | 正数乘法群$\mathbb{R}_{>0}^{\times}$ | 连续伸缩不变性 | $\int_{\mathbb{R}_{>0}^{\times}}f(t)\mathrm{d}\mu(t)=\int_{\mathbb{R}_{>0}^{\times}}f(t) \frac{\mathrm{d}t}{t}$   | Melin |
 接下来便可定义抽象Fourier变换：
 >设$G$是局部紧Abel群，$\widehat{G}=\operatorname{Hom}(G,\mathbb T)$是其Pontryagin对偶群，$\chi \in \widehat{G}$是其特征标，$\mathrm{d}\mu_{G}$是与群运算相容的Haar测度，$\forall g \in G$，定义*抽象Fourier正变换*为$$
-\widehat f(\chi)=\int_G f(g)\overline{\chi(g)}\,\mathrm{d}\mu_{G}(g),\qquad f\in L^1(G,\mu).
-$$
+F(\chi)=\int_G f(g)\overline{\chi(g)}\,\mathrm{d}\mu_{G}(g),\qquad f\in L^1(G,\mu).
+$$*抽象Fourier反变换*为$$f(g)=\int_{\widehat{G}}F(\chi)$$
 
 频域的Haar测度$\widehat\mu$按$\mu$配对归一化。若$\widehat f$也可积，则Fourier反演公式几乎处处成立
 
