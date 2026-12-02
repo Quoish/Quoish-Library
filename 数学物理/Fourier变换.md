@@ -415,20 +415,18 @@ $$
 $$
 \widehat G=\operatorname{Hom}(G,\mathbb T),\qquad
 (\chi_1\chi_2)(x)=\chi_1(x)\chi_2(x).
-$$
-这里的$G$和$\widehat{G}$之间的关系，就相当于时域和频域之间的关系，有$$\boxed{\widehat{\hat{G}}\cong G}$$这说明了时域和频域互为
-例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征标相乘对应频率相加。对偶群采用紧开拓扑，也就是在原群的每个紧集上一致收敛所定义的拓扑。
-
-## 常见时域与频域
+$$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征标相乘对应频率相加。
+这里的$G$和$\widehat{G}$之间的关系，就相当于时域和频域之间的关系，有$$\boxed{\widehat{\hat{G}}\cong G}$$这说明了时域和频域互为对偶。
+对偶群采用紧开拓扑，也就是在原群的每个紧集上一致收敛所定义的拓扑。
 
 表中列出的是特征标$\chi$，正变换使用它的复共轭$\overline{\chi}$作为变换核。$\mathbb R/a\mathbb Z$表示把相差整数倍$a$的实数视为同一点，因此是一个圆周群。
 
-| 时域群$G$ | 频域群$\widehat G$ | 特征标$\chi$ | 对应的Fourier表示 |
-| --- | --- | --- | --- |
-| $\mathbb R$ | $\mathbb R$ | $\chi_\omega(t)=e^{j\omega t}$ | 连续时间Fourier变换 |
-| $\mathbb R/T_0\mathbb Z$ | $\mathbb Z$ | $\chi_k([t])=e^{jk(2\pi/T_0)t}$ | Fourier级数 |
-| $T\mathbb Z$ | $\mathbb R/(2\pi/T)\mathbb Z$ | $\chi_{[\omega]}(nT)=e^{j\omega nT}$ | 离散时间Fourier变换（DTFT） |
-| $\mathbb Z/N\mathbb Z$ | $\mathbb Z/N\mathbb Z$ | $\chi_{[k]}([n])=e^{j2\pi kn/N}$ | 离散Fourier级数和DFT |
+| 时域群$G$                   | 频域群$\widehat G$               | 特征标$\chi$                            | 对应的Fourier表示        |
+| ------------------------ | ----------------------------- | ------------------------------------ | ------------------- |
+| $\mathbb R$              | $\mathbb R$                   | $\chi_\omega(t)=e^{j\omega t}$       | CFT                 |
+| $\mathbb R/T_0\mathbb Z$ | $\mathbb Z$                   | $\chi_k([t])=e^{jk(2\pi/T_0)t}$      | CFS                 |
+| $T\mathbb Z$             | $\mathbb R/(2\pi/T)\mathbb Z$ | $\chi_{[\omega]}(nT)=e^{j\omega nT}$ | 离散时间Fourier变换（DTFT） |
+| $\mathbb Z/N\mathbb Z$   | $\mathbb Z/N\mathbb Z$        | $\chi_{[k]}([n])=e^{j2\pi kn/N}$     | 离散Fourier级数和DFT     |
 
 - **时域周期化使频率离散。** 当$t$与$t+T_0$表示同一点时，$e^{j\omega t}$能在圆周上定义的条件是$e^{j\omega T_0}=1$，所以可用的频率只有$\omega=2\pi k/T_0$。
 - **时域离散化使频率周期化。** 当$t=nT$时，$\omega$与$\omega+2\pi/T$在每个时刻都给出相同的相位，因此它们给出同一个特征标。
