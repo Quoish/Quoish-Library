@@ -63,7 +63,7 @@ $$|F(-jk\Omega)|=|F(jk\Omega)|,\quad \arg F(-jk\Omega)=-\arg F(jk\Omega)$$
 - **Dirichlet–Jordan条件**：函数在一个周期内具有有界变差。
 - **Dini条件**：局部连续模满足相应的可积性条件。
 - **Hölder条件**：存在$L>0$和$0<\alpha\leq1$，使$$|\tilde f(t_1)-\tilde f(t_2)|\leq L|t_1-t_2|^\alpha$$
-## Fourier级数的运算性质
+## 运算性质
 设$\tilde f(t)$、$\tilde g(t)$的Fourier系数分别为$F(jk\Omega)$、$G(jk\Omega)$。
 
 - **时移**：
@@ -119,7 +119,7 @@ $$F(-j\omega)=F^*(j\omega)$$
 从而
 $$|F(-j\omega)|=|F(j\omega)|,\quad \varphi(-\omega)=-\varphi(\omega)$$
 
-## 基本性质
+## 运算性质
 - **线性**：
   $$af(t)+bg(t)\longleftrightarrow aF(j\omega)+bG(j\omega)$$
 - **时移**：
