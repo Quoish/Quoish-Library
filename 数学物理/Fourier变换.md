@@ -385,9 +385,7 @@ Hann、Hamming和Blackman窗都属于余弦和窗。它们与Bartlett窗的形�
 ![[线性调频信号的短时傅里叶变换.png]]
 
 # 多维Fourier变换
-在偏微分方程和场论中，常对空间变量作Fourier变换。为了与
-$$e^{j(\omega t-\vec{k}\cdot\vec{r})}$$
-的相位约定一致，空间变换取
+在偏微分方程和场论中，常对空间变量作Fourier变换。为了与$e^{j(\omega t-\vec{k}\cdot\vec{r})}$的相位约定一致，空间变换取
 $$F(\vec{k})=\int_{\mathbb{R}^d}f(\vec{r})e^{j\vec{k}\cdot\vec{r}}\,\mathrm{d}^d\vec{r}$$
 $$f(\vec{r})=\int_{\mathbb{R}^d}F(\vec{k})e^{-j\vec{k}\cdot\vec{r}}\frac{\mathrm{d}^d\vec{k}}{(2\pi)^d}$$
 于是
@@ -398,5 +396,3 @@ $$f(\vec{r})=\int_{\mathbb{R}^d}F(\vec{k})e^{-j\vec{k}\cdot\vec{r}}\frac{\mathrm
   $$\nabla^2f\longleftrightarrow-|\vec{k}|^2F(\vec{k})$$
 - **卷积**：
   $$(f*g)(\vec{r})\longleftrightarrow F(\vec{k})G(\vec{k})$$
-
-这使常系数线性偏微分方程在频域中化为代数方程，具体应用见[[位势方程#Fourier变换法|位势方程的Fourier变换法]]。
