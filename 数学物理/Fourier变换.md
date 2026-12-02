@@ -55,15 +55,14 @@ $$|F(-jk\Omega)|=|F(jk\Omega)|,\quad \arg F(-jk\Omega)=-\arg F(jk\Omega)$$
 ## 收敛与Gibbs现象
 - 若$\tilde f(t)$在一个周期内分段光滑或具有有界变差，则其Fourier级数在$t$处收敛到$$\frac{\tilde f(t^+)+\tilde f(t^-)}{2}$$在连续点处，上式就是$\tilde f(t)$；在跳跃间断点处，它是左右极限的平均值。
 
-在跳跃点附近，部分和会出现振铃。阶数增加时，振铃区域变窄，但最大过冲趋近于跳变量的约$8.95\%$，这就是Gibbs现象。
-
+在跳跃点附近，部分和会出现振铃。阶数增加时，振铃区域变窄，但最大过冲趋近于跳变量的约$8.95\%$，这就是*Gibbs现象*。
+![[傅里叶级数逼近方波与Gibbs现象.png]]
 对平方可积函数，Fourier部分和至少在均方意义下收敛。对连续周期函数，Fejér平均一致收敛；普通Fourier部分和要获得一致收敛通常需要更强的光滑性条件。
 
 常用的关于Fourier级数收敛的充分条件包括：
 - **Dirichlet–Jordan条件**：函数在一个周期内具有有界变差。
 - **Dini条件**：局部连续模满足相应的可积性条件。
 - **Hölder条件**：存在$L>0$和$0<\alpha\leq1$，使$$|\tilde f(t_1)-\tilde f(t_2)|\leq L|t_1-t_2|^\alpha$$
-
 ## Fourier级数的运算性质
 设$\tilde f(t)$、$\tilde g(t)$的Fourier系数分别为$F(jk\Omega)$、$G(jk\Omega)$。
 
