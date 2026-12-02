@@ -412,9 +412,7 @@ $$
 以$\mathbb R$为例，其特征标为$\chi_\omega(t)=e^{j\omega t}$，满足$\chi_\omega(t+a)=e^{j\omega a}\chi_\omega(t)$，其中$\omega$给出相位随$t$变化的速率。
 
 所有特征标在逐点复数乘法下可以组成一个对偶群
-$$
-\widehat G=\operatorname{Hom}(G,\mathbb T),\qquad
-(\chi_1\chi_2)(x)=\chi_1(x)\chi_2(x).
+$$\widehat G=\operatorname{Hom}(G,\mathbb T),\qquad(\chi_1\chi_2)(x)=\chi_1(x)\chi_2(x).
 $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征标相乘对应频率相加。
 这里的$G$和$\widehat{G}$之间的关系，就相当于时域和频域之间的关系，有$$\boxed{\widehat{\hat{G}}\cong G}$$这说明了时域和频域互为对偶。
 对偶群采用紧开拓扑，也就是在原群的每个紧集上一致收敛所定义的拓扑。
@@ -436,19 +434,12 @@ $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征
 假如特征标$\chi \in H^{\circ}\subseteq \widehat{G}$（取子集的操作，相当于离散化），那么$\forall h \in H$，$$\chi(g+h)=\chi(g)\chi(h)=\chi(g)\cdot1=\chi(g)$$因此特征标将无法区分$g$和$g+h$，这意味着它可以被定义在商群$G /H$上。
 故而$$\boxed{\widehat{G /H}\cong H^{\circ }}$$**这就是离散化对应周期化的根源**。
 对于具体的$\mathbb{R}$群如何，可以根据零化子等于1的条件计算出$$\widehat{\mathbb{R} / T\mathbb{Z}}\cong \Omega\mathbb{Z},\quad \widehat{\mathbb{R} / \Omega \mathbb{Z}}\cong T\mathbb{Z}$$其中$\Omega T=2\pi$。
-## 双对偶与Fourier反演
-
-*Pontryagin对偶定理*表明，$\widehat G$仍是局部紧阿贝尔群，并且自然的取值映射是拓扑群同构
-
-$$
-G\xrightarrow{\;\sim\;}\widehat{\widehat G},\qquad
-x\longmapsto\bigl[\chi\longmapsto\chi(x)\bigr].
-$$
-
-每个时域点$x$都定义了频域上的一个特征标，它把每个频率映射到该频率在$x$处的相位。所有频率在$x$处的取值足以确定$x$，而频域上的每个特征标也都来自唯一的时域点。局部紧阿贝尔群中，紧致群与离散群互为对偶，典型例子是圆周群与整数群。
+## 广义Fourier变换
+设$G$是一个局部紧的Hausdorff拓扑群，采用乘法记号，对于可测集合$A\subseteq G$，定义左平移$$gA=\{ ga:a \in A \}$$可以对比[[Lie群和Lie代数#左平移与左不变矢量场]]。
+如果一个非零的正则Borel测度$\mu$满足：$$\mu(gA)=\mu(A),\quad \forall g \in G$$并且在所有紧集上取有限值，则称它为*左Haar测度*。
+另外还有*右Haar测度*，但在这里我们讨论的是Abel群，所以可以合称为Haar测度。
 
 在$G$上选取平移不变的*Haar测度*$\mu$，便可定义
-
 $$
 \widehat f(\chi)=\int_G f(x)\overline{\chi(x)}\,\mathrm{d}\mu(x),\qquad f\in L^1(G,\mu).
 $$
