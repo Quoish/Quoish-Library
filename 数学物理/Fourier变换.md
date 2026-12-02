@@ -450,16 +450,8 @@ $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征
 | 有限循环群$\mathbb{Z}_{N}$           | 离散旋转不变性 | 归一化计数测度$\int_{\mathbb{Z}_{N}}f(n)\mathrm{d}\mu(n)=\frac{1}{N}\sum_{n\in\mathbb{Z}_{N}}f(n)$                       | DFS   |
 | 正数乘法群$\mathbb{R}_{>0}^{\times}$ | 连续伸缩不变性 | $\int_{\mathbb{R}_{>0}^{\times}}f(t)\mathrm{d}\mu(t)=\int_{\mathbb{R}_{>0}^{\times}}f(t) \frac{\mathrm{d}t}{t}$   | Melin |
 接下来便可定义抽象Fourier变换：
->设$G$是局部紧Abel群，$\widehat{G}=\operatorname{Hom}(G,\mathbb T)$是其Pontryagin对偶群，$\chi \in \widehat{G}$是其特征标，$\mathrm{d}\mu_{G}$是与群运算相容的Haar测度，$\forall g \in G$，定义*抽象Fourier正变换*为$$
+>设$G$是局部紧Abel群，$\widehat{G}=\operatorname{Hom}(G,\mathbb T)$是其Pontryagin对偶群，$\chi \in \widehat{G}$是其特征标，$\mathrm{d}\mu_{G}$是与群运算相容的Haar测度，$\forall g \in G$，定义*抽象Fourier正变换*（$\mathscr{f}[f]=F$）为$$
 F(\chi)=\int_G f(g)\overline{\chi(g)}\,\mathrm{d}\mu_{G}(g),\qquad f\in L^1(G,\mu_{G}).
 $$*抽象Fourier反变换*为$$f(g)=\int_{\widehat{G}}F(\chi)\chi(g)\mathrm{d}\mu_{\widehat{G}}(\chi)),\qquad f\in L^1(\widehat{G},\mu_{\widehat{G}}).$$
 
-频域的Haar测度$\widehat\mu$按$\mu$配对归一化。若$\widehat f$也可积，则Fourier反演公式几乎处处成立
-
-$$
-f(x)=\int_{\widehat G}\widehat f(\chi)\chi(x)\,\mathrm{d}\widehat\mu(\chi).
-$$
-
-离散群可以选计数测度，积分就成为求和。连续时间变换采用$\mathrm{d}t$和$\mathrm{d}\omega/(2\pi)$；Fourier级数采用$\mathrm{d}t/T_0$和计数测度；DTFT采用计数测度和$T\,\mathrm{d}\omega/(2\pi)$；$N$点DFT采用计数测度和计数测度的$1/N$倍。各式中的归一化因子都来自这对测度的选择。
-
-特征标把时域加法变成复数乘法。代入卷积积分时，$\overline{\chi(x+y)}$可拆成$\overline{\chi(x)}\,\overline{\chi(y)}$，于是$\widehat{f*g}(\chi)=\widehat f(\chi)\widehat g(\chi)$。这与[[卷积#幺半群代数与含卷积变换之间的关系]]中变换核保运算的性质相通。
+特征标依然会把时域卷积变成频域乘法，$$\mathscr{f}[f*g](\chi)=\mathscr{f}[f]\cdot \mathscr{f}[g]$$这与[[卷积#幺半群特征标与幺半群变换]]中的性质相通。
