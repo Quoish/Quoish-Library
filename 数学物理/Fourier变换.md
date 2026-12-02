@@ -38,9 +38,6 @@ $$\Omega=\frac{2\pi}{T_0}$$
 $$\boxed{\tilde f(t)=\sum_{k=-\infty}^{\infty}F(jk\Omega)e^{jk\Omega t}}$$
 $$\boxed{F(jk\Omega)=\frac{1}{T_0}\int_{t_0}^{t_0+T_0}\tilde f(t)e^{-jk\Omega t}\,\mathrm{d}t}$$
 积分区间可以取任意一个完整周期。
-- 实信号Fourier变换特性：若$\tilde f(t)$为实函数，则
-$$F(-jk\Omega)=F^*(jk\Omega)$$因而幅度谱为偶函数，相位谱为奇函数：
-$$|F(-jk\Omega)|=|F(jk\Omega)|,\quad \arg F(-jk\Omega)=-\arg F(jk\Omega)$$
 
 ## 三角形式
 $$\tilde f(t)=\frac{a_0}{2}+\sum_{k=1}^{\infty}\left[a_k\cos(k\Omega t)+b_k\sin(k\Omega t)\right]$$
@@ -52,11 +49,11 @@ $$b_k=\frac{2}{T_0}\int_{t_0}^{t_0+T_0}\tilde f(t)\sin(k\Omega t)\,\mathrm{d}t$$
 - **奇函数**：若$\tilde f(-t)=-\tilde f(t)$，则$a_k=0$，并且$a_0=0$，只含正弦分量。
 - **半波反对称**：若$\tilde f(t+T_0/2)=-\tilde f(t)$，则只含奇次谐波。
 - **半周期重复**：若$\tilde f(t+T_0/2)=\tilde f(t)$，则原先标作$T_0$的周期并非最小周期；按$\Omega$编号时只出现偶次谐波。
-- **实信号**：正、负频率系数共轭对称。
+- **实信号**：正、负频率系数共轭对称$$F(-jk\Omega)=F^*(jk\Omega)$$幅度谱为偶函数，相位谱为奇函数
+$$|F(-jk\Omega)|=|F(jk\Omega)|,\quad \arg F(-jk\Omega)=-\arg F(jk\Omega)$$
 
 ## 收敛与Gibbs现象
-- 若$\tilde f(t)$在一个周期内分段光滑或具有有界变差，则其Fourier级数在$t$处收敛到
-  $$\frac{\tilde f(t^+)+\tilde f(t^-)}{2}$$
+- 若$\tilde f(t)$在一个周期内分段光滑或具有有界变差，则其Fourier级数在$t$处收敛到$$\frac{\tilde f(t^+)+\tilde f(t^-)}{2}$$
 - 在连续点处，上式就是$\tilde f(t)$；在跳跃间断点处，它是左右极限的平均值。
 - 在跳跃点附近，部分和会出现振铃。阶数增加时，振铃区域变窄，但最大过冲趋近于跳变量的约$8.95\%$，这就是Gibbs现象。
 - 对平方可积函数，Fourier部分和至少在均方意义下收敛。
