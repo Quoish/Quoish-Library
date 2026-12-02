@@ -47,11 +47,6 @@ $$\tilde f(t)=\frac{a_0}{2}+\sum_{k=1}^{\infty}\left[a_k\cos(k\Omega t)+b_k\sin(
 $$a_k=\frac{2}{T_0}\int_{t_0}^{t_0+T_0}\tilde f(t)\cos(k\Omega t)\,\mathrm{d}t$$
 $$b_k=\frac{2}{T_0}\int_{t_0}^{t_0+T_0}\tilde f(t)\sin(k\Omega t)\,\mathrm{d}t$$
 - 复指数形式与三角形式的关系：$$F(0)=\frac{a_0}{2}$$$$F(jk\Omega)=\frac{a_k-jb_k}{2},\quad F(-jk\Omega)=\frac{a_k+jb_k}{2},\quad k>0$$
-若写成
-$$a_k\cos(k\Omega t)+b_k\sin(k\Omega t)=A_k\cos(k\Omega t+\varphi_k)$$
-则
-$$A_k=\sqrt{a_k^2+b_k^2}=2|F(jk\Omega)|,\quad \varphi_k=\arg F(jk\Omega)$$
-
 ## 对称性与谐波筛选
 - **偶函数**：若$\tilde f(-t)=\tilde f(t)$，则$b_k=0$，只含余弦分量。
 - **奇函数**：若$\tilde f(-t)=-\tilde f(t)$，则$a_k=0$，并且$a_0=0$，只含正弦分量。
