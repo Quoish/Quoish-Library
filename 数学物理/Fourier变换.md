@@ -18,14 +18,9 @@ updated: 2026-10-14
 - **离散时域**：$nT$，其中$n\in\mathbb{Z}$，$T$为采样间隔。
 - **连续频域**：$\omega$。
 - **离散频域**：$k\Omega$，其中$k\in\mathbb{Z}$，$\Omega$为相邻频率样点的间隔；$\Omega$的具体取值由相应的周期决定。
-- **$N$点离散变换**：总观测时长为$NT$，频率间隔为
-  $$\Omega=\frac{2\pi}{NT}$$
+- **$N$点离散变换**：总观测时长为$NT$，频率间隔为$$\Omega=\frac{2\pi}{NT}$$
 - **周期函数**：在函数符号上加波浪号。$\tilde f$表示时域周期函数，$\tilde F$表示频域周期函数。
-- **复数单位**：$j^2=-1$。
-- **归一化正弦函数**：
-  $$\operatorname{Sa}(x)=\frac{\sin x}{x},\quad \operatorname{Sa}(0)=1$$
 - **相位约定**：连续时间的分析核取$e^{-j\omega t}$，合成核取$e^{j\omega t}$。
-
 ## 变换算子
 - **连续时间Fourier变换**：
   $$\mathcal{F}\{f(t)\}=F(j\omega),\quad \mathcal{F}^{-1}\{F(j\omega)\}=f(t)$$
@@ -35,22 +30,7 @@ updated: 2026-10-14
   $$\mathrm{DFT}\{f(nT)\}=F(jk\Omega),\quad \mathrm{DFT}^{-1}\{F(jk\Omega)\}=f(nT)$$
 
 ## 五类Fourier的关系
-- **Fourier变换**：
-  $$f(t)\longleftrightarrow F(j\omega)$$
-  时域和频域都连续、非周期。
-- **Fourier级数**：
-  $$\tilde f(t)\longleftrightarrow F(jk\Omega)$$
-  时域连续、周期，频域离散、非周期。
-- **离散时间Fourier变换**：
-  $$f(nT)\longleftrightarrow\tilde F(j\omega)$$
-  时域离散、非周期，频域连续并以$2\pi/T$为周期。
-- **离散Fourier级数**：
-  $$\tilde f(nT)\longleftrightarrow\tilde F(jk\Omega)$$
-  时域离散、周期，频域离散、周期。
-- **离散Fourier变换**：
-  $$f(nT)\longleftrightarrow F(jk\Omega)$$
-  它把有限长序列限制在一个主值区间内表示；周期延拓后就是离散Fourier级数。
-
+![[五类 Fourier 对应关系.png]]
 # Fourier级数
 ## 复指数形式
 设$\tilde f(t)$的周期为$T_0$，并在本节记
