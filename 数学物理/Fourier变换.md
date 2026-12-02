@@ -421,12 +421,12 @@ $$例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征
 
 表中列出的是特征标$\chi$，正变换使用它的复共轭$\overline{\chi}$作为变换核。$\mathbb R/a\mathbb Z$表示把相差整数倍$a$的实数视为同一点，因此是一个圆周群。
 
-| 时域群$G$                   | 频域群$\widehat G$               | 特征标$\chi$                            | 对应的Fourier表示        |
-| ------------------------ | ----------------------------- | ------------------------------------ | ------------------- |
-| $\mathbb R$              | $\mathbb R$                   | $\chi_\omega(t)=e^{j\omega t}$       | CFT                 |
-| $\mathbb R/T_0\mathbb Z$ | $\mathbb Z$                   | $\chi_k([t])=e^{jk(2\pi/T_0)t}$      | CFS                 |
-| $T\mathbb Z$             | $\mathbb R/(2\pi/T)\mathbb Z$ | $\chi_{[\omega]}(nT)=e^{j\omega nT}$ | 离散时间Fourier变换（DTFT） |
-| $\mathbb Z/N\mathbb Z$   | $\mathbb Z/N\mathbb Z$        | $\chi_{[k]}([n])=e^{j2\pi kn/N}$     | 离散Fourier级数和DFT     |
+| 时域群$G$                 | 频域群$\widehat G$             | 特征标$\chi$                            | 对应的Fourier变换 |
+| ---------------------- | --------------------------- | ------------------------------------ | ------------ |
+| $\mathbb R$            | $\mathbb R$                 | $\chi_\omega(t)=e^{j\omega t}$       | CFT          |
+| $\mathbb R/T\mathbb Z$ | $\mathbb Z$                 | $\chi_k([t])=e^{jk\Omega t}$         | CFS          |
+| $T\mathbb Z$           | $\mathbb R/\Omega\mathbb Z$ | $\chi_{[\omega]}(nT)=e^{j\omega nT}$ | DTFT         |
+| $\mathbb Z/N\mathbb Z$ | $\mathbb Z/N\mathbb Z$      | $\chi_{[k]}([n])=e^{j2\pi kn/N}$     | DFS          |
 
 - **时域周期化使频率离散。** 当$t$与$t+T_0$表示同一点时，$e^{j\omega t}$能在圆周上定义的条件是$e^{j\omega T_0}=1$，所以可用的频率只有$\omega=2\pi k/T_0$。
 - **时域离散化使频率周期化。** 当$t=nT$时，$\omega$与$\omega+2\pi/T$在每个时刻都给出相同的相位，因此它们给出同一个特征标。
