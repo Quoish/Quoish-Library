@@ -226,10 +226,10 @@ $$\boxed{\lim_{\sigma\to0^+}\frac{1}{\sigma+j(\omega-\omega_0)}=\pi\delta(\omega
 - 遇到常数、阶跃、周期信号或无衰减振荡时，应使用分布公式并检查是否遗漏$\delta$项。
 
 # 采样与Poisson求和
-设连续信号$f(t)$的Fourier变换为$F(j\omega)$，以间隔$T$采样。采样后的冲激串为
-$$g(t)=\sum_{n=-\infty}^{\infty}f(nT)\delta(t-nT)$$
+设连续信号$f(t)$的Fourier变换为$F(j\omega)$，以间隔$T_{s}$采样。采样后的冲激串为
+$$g(t)=\sum_{n=-\infty}^{\infty}f(nT_{s})\delta(t-nT_{s})$$
 其频谱为
-$$\boxed{G(j\omega)=\frac{1}{T}\sum_{k=-\infty}^{\infty}F(j(\omega-k\Omega_s))},\quad \Omega_s=\frac{2\pi}{T}$$
+$$G(j\omega)=\frac{1}{T_{s}}\sum_{k=-\infty}^{\infty}F(j(\omega-k\Omega_s)),\quad \Omega_s=\frac{2\pi}{T_{s}}$$
 另一方面，直接对$g(t)$作连续时间Fourier变换得到
 $$G(j\omega)=\sum_{n=-\infty}^{\infty}f(nT)e^{-j\omega nT}=\tilde F(j\omega)$$
 于是得到Poisson求和公式
