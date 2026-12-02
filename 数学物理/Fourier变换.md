@@ -82,7 +82,7 @@ $$|F(-jk\Omega)|=|F(jk\Omega)|,\quad \arg F(-jk\Omega)=-\arg F(jk\Omega)$$
   $$H(jk\Omega)=F(jk\Omega)G(jk\Omega)$$
   若定义中不含$1/T_0$，右端应相应多出因子$T_0$。
 
-## 正交投影、Bessel不等式与Parseval等式
+## Parseval等式
 取前$N$阶部分和
 $$S_N(t)=\sum_{k=-N}^{N}F(jk\Omega)e^{jk\Omega t}$$
 它是在相应有限维三角函数空间中对$\tilde f(t)$的最佳均方逼近。
@@ -100,11 +100,11 @@ $$\boxed{\mathcal{F}\{\tilde f(t)\}=F(j\omega)=2\pi\sum_{k=-\infty}^{\infty}F(jk
 因此，Fourier级数系数就是连续频谱中各条谱线的权重。
 
 # 连续时间Fourier变换
-## 定义与适用范围
-采用变换对
+## 定义
+
 $$\boxed{F(j\omega)=\mathcal{F}\{f(t)\}=\int_{-\infty}^{\infty}f(t)e^{-j\omega t}\,\mathrm{d}t}$$
 $$\boxed{f(t)=\mathcal{F}^{-1}\{F(j\omega)\}=\frac{1}{2\pi}\int_{-\infty}^{\infty}F(j\omega)e^{j\omega t}\,\mathrm{d}\omega}$$
-简记为
+记为
 $$f(t)\longleftrightarrow F(j\omega)$$
 
 - 若$f\in L^1(\mathbb{R})$，积分按通常意义存在，$F(j\omega)$连续并在$|\omega|\to\infty$时趋于零。
