@@ -411,12 +411,12 @@ $$
 这意味着$t$每次平移同样的距离$d$，$t$的特征标都会乘上同样的相位因子。
 以$\mathbb R$为例，其特征标为$\chi_\omega(t)=e^{j\omega t}$，满足$\chi_\omega(t+a)=e^{j\omega a}\chi_\omega(t)$，其中$\omega$给出相位随$t$变化的速率。
 
-所有特征标在逐点相乘下组成*对偶群*
+所有特征标在逐点复数乘法下可以组成一个*对偶群*
 $$
-\widehat G=\operatorname{Hom}_{\mathrm{cts}}(G,\mathbb T),\qquad
+\widehat G=\operatorname{Hom}(G,\mathbb T),\qquad
 (\chi_1\chi_2)(x)=\chi_1(x)\chi_2(x).
 $$
-
+这里的$G$
 例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征标相乘对应频率相加。对偶群采用*紧开拓扑*，也就是在原群的每个紧集上一致收敛所定义的拓扑。
 
 ## 常见时域与频域
