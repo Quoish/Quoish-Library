@@ -212,7 +212,7 @@ $$\boxed{\lim_{\sigma\to0^+}\frac{1}{\sigma+j(\omega-\omega_0)}=\pi\delta(\omega
   - $$\sum_{n=-\infty}^{\infty}\delta(t-nT)\longleftrightarrow\Omega_s\sum_{k=-\infty}^{\infty}\delta(\omega-k\Omega_s)$$
   - 等价地，
     $$\sum_{k=-\infty}^{\infty}e^{jk\Omega_st}=T\sum_{n=-\infty}^{\infty}\delta(t-nT)$$
-  - 以及
+  - Poisson求和公式（初级版）
     $$\sum_{n=-\infty}^{\infty}e^{-j\omega nT}=\Omega_s\sum_{k=-\infty}^{\infty}\delta(\omega-k\Omega_s)$$
 
 ## 计算思路
