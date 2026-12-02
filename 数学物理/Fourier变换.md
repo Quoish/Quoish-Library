@@ -396,3 +396,78 @@ $$f(\vec{r})=\int_{\mathbb{R}^d}F(\vec{k})e^{-j\vec{k}\cdot\vec{r}}\frac{\mathrm
   $$\nabla^2f\longleftrightarrow-|\vec{k}|^2F(\vec{k})$$
 - **卷积**：
   $$(f*g)(\vec{r})\longleftrightarrow F(\vec{k})G(\vec{k})$$
+
+# Pontryagin对偶
+
+Fourier变换把定义在时域上的信号分解成不同频率的振荡。时域上的加法决定了哪些振荡能够充当变换核，而这些振荡本身组成了频域。Pontryagin对偶把这个关系推广到局部紧阿贝尔群。
+
+## 特征标与对偶群
+
+设$G$是局部紧阿贝尔群，群运算用加法表示。记$\mathbb T=\{z\in\mathbb C:|z|=1\}$，其群运算是复数乘法。从$G$到$\mathbb T$的连续群同态$\chi$称为*特征标*，满足
+
+$$
+\chi(x+y)=\chi(x)\chi(y),\qquad \chi(0)=1.
+$$
+
+因此每次平移同样的距离，特征标都会乘上同样的相位因子。以$\mathbb R$为例，$\chi_\omega(t)=e^{j\omega t}$满足$\chi_\omega(t+a)=e^{j\omega a}\chi_\omega(t)$，其中$\omega$给出相位随$t$变化的速率。
+
+所有特征标在逐点相乘下组成*对偶群*
+
+$$
+\widehat G=\operatorname{Hom}_{\mathrm{cts}}(G,\mathbb T),\qquad
+(\chi_1\chi_2)(x)=\chi_1(x)\chi_2(x).
+$$
+
+例如$\chi_{\omega_1}\chi_{\omega_2}=\chi_{\omega_1+\omega_2}$，所以特征标相乘对应频率相加。对偶群采用*紧开拓扑*，也就是在原群的每个紧集上一致收敛所定义的拓扑。
+
+## 常见时域与频域
+
+表中列出的是特征标$\chi$，正变换使用它的复共轭$\overline{\chi}$作为变换核。$\mathbb R/a\mathbb Z$表示把相差整数倍$a$的实数视为同一点，因此是一个圆周群。
+
+| 时域群$G$ | 频域群$\widehat G$ | 特征标$\chi$ | 对应的Fourier表示 |
+| --- | --- | --- | --- |
+| $\mathbb R$ | $\mathbb R$ | $\chi_\omega(t)=e^{j\omega t}$ | 连续时间Fourier变换 |
+| $\mathbb R/T_0\mathbb Z$ | $\mathbb Z$ | $\chi_k([t])=e^{jk(2\pi/T_0)t}$ | Fourier级数 |
+| $T\mathbb Z$ | $\mathbb R/(2\pi/T)\mathbb Z$ | $\chi_{[\omega]}(nT)=e^{j\omega nT}$ | 离散时间Fourier变换（DTFT） |
+| $\mathbb Z/N\mathbb Z$ | $\mathbb Z/N\mathbb Z$ | $\chi_{[k]}([n])=e^{j2\pi kn/N}$ | 离散Fourier级数和DFT |
+
+- **时域周期化使频率离散。** 当$t$与$t+T_0$表示同一点时，$e^{j\omega t}$能在圆周上定义的条件是$e^{j\omega T_0}=1$，所以可用的频率只有$\omega=2\pi k/T_0$。
+- **时域离散化使频率周期化。** 当$t=nT$时，$\omega$与$\omega+2\pi/T$在每个时刻都给出相同的相位，因此它们给出同一个特征标。
+- **时域离散且周期时，频域只有有限个点。** 当$n$按模$N$取值时，$\omega$既只能取$2\pi k/(NT)$，又按$2\pi/T$取模，于是恰好留下$N$个不同的频率。
+
+时域周期化与离散化可用同一个闭子群来描述。对闭子群$H\subseteq G$，记
+
+$$
+H^\perp=\{\chi\in\widehat G:\chi(h)=1\text{ 对所有 }h\in H\}.
+$$
+
+$H^\perp$称为$H$的*零化子*。把时域取商为$G/H$时，能在每个陪集上保持相同取值的特征标正好是$H^\perp$，即$\widehat{G/H}\cong H^\perp$。把时域限制到$H$时，每个$H$上的特征标都可从$G$延拓，两个特征标在$H$上的取值相同，当且仅当它们的比值属于$H^\perp$，因此$\widehat H\cong\widehat G/H^\perp$。取$G=\mathbb R$、$H=T\mathbb Z$，就得到$H^\perp=(2\pi/T)\mathbb Z$。
+
+## 双对偶与Fourier反演
+
+*Pontryagin对偶定理*表明，$\widehat G$仍是局部紧阿贝尔群，并且自然的取值映射是拓扑群同构
+
+$$
+G\xrightarrow{\;\sim\;}\widehat{\widehat G},\qquad
+x\longmapsto\bigl[\chi\longmapsto\chi(x)\bigr].
+$$
+
+每个时域点$x$都定义了频域上的一个特征标，它把每个频率映射到该频率在$x$处的相位。所有频率在$x$处的取值足以确定$x$，而频域上的每个特征标也都来自唯一的时域点。局部紧阿贝尔群中，紧致群与离散群互为对偶，典型例子是圆周群与整数群。
+
+在$G$上选取平移不变的*Haar测度*$\mu$，便可定义
+
+$$
+\widehat f(\chi)=\int_G f(x)\overline{\chi(x)}\,\mathrm{d}\mu(x),\qquad f\in L^1(G,\mu).
+$$
+
+频域的Haar测度$\widehat\mu$按$\mu$配对归一化。若$\widehat f$也可积，则Fourier反演公式几乎处处成立
+
+$$
+f(x)=\int_{\widehat G}\widehat f(\chi)\chi(x)\,\mathrm{d}\widehat\mu(\chi).
+$$
+
+离散群可以选计数测度，积分就成为求和。连续时间变换采用$\mathrm{d}t$和$\mathrm{d}\omega/(2\pi)$；Fourier级数采用$\mathrm{d}t/T_0$和计数测度；DTFT采用计数测度和$T\,\mathrm{d}\omega/(2\pi)$；$N$点DFT采用计数测度和计数测度的$1/N$倍。各式中的归一化因子都来自这对测度的选择。
+
+特征标把时域加法变成复数乘法。代入卷积积分时，$\overline{\chi(x+y)}$可拆成$\overline{\chi(x)}\,\overline{\chi(y)}$，于是$\widehat{f*g}(\chi)=\widehat f(\chi)\widehat g(\chi)$。这与[[卷积#幺半群代数与含卷积变换之间的关系]]中变换核保运算的性质相通。
+
+参考资料见 Ngô Bảo Châu 的 [Number Theory and Harmonic Analysis](https://math.uchicago.edu/~ngo/GJ.pdf#page=40) 和 Sidney A. Morris 的 [Pontryagin Duality and the Structure of Locally Compact Abelian Groups](https://www.cambridge.org/core/books/pontryagin-duality-and-the-structure-of-locally-compact-abelian-groups/854007D98ACCC770CCD9432D3D5D68D0/listing)。
