@@ -38,20 +38,15 @@ $$\Omega=\frac{2\pi}{T_0}$$
 $$\boxed{\tilde f(t)=\sum_{k=-\infty}^{\infty}F(jk\Omega)e^{jk\Omega t}}$$
 $$\boxed{F(jk\Omega)=\frac{1}{T_0}\int_{t_0}^{t_0+T_0}\tilde f(t)e^{-jk\Omega t}\,\mathrm{d}t}$$
 积分区间可以取任意一个完整周期。
-
-若$\tilde f(t)$为实函数，则
-$$F(-jk\Omega)=F^*(jk\Omega)$$
-因而幅度谱为偶函数，相位谱为奇函数：
+- 实信号Fourier变换特性：若$\tilde f(t)$为实函数，则
+$$F(-jk\Omega)=F^*(jk\Omega)$$因而幅度谱为偶函数，相位谱为奇函数：
 $$|F(-jk\Omega)|=|F(jk\Omega)|,\quad \arg F(-jk\Omega)=-\arg F(jk\Omega)$$
 
 ## 三角形式
 $$\tilde f(t)=\frac{a_0}{2}+\sum_{k=1}^{\infty}\left[a_k\cos(k\Omega t)+b_k\sin(k\Omega t)\right]$$
 $$a_k=\frac{2}{T_0}\int_{t_0}^{t_0+T_0}\tilde f(t)\cos(k\Omega t)\,\mathrm{d}t$$
 $$b_k=\frac{2}{T_0}\int_{t_0}^{t_0+T_0}\tilde f(t)\sin(k\Omega t)\,\mathrm{d}t$$
-
-两种形式之间满足
-$$F(0)=\frac{a_0}{2}$$
-$$F(jk\Omega)=\frac{a_k-jb_k}{2},\quad F(-jk\Omega)=\frac{a_k+jb_k}{2},\quad k>0$$
+- 复指数形式与三角形式的关系：$$F(0)=\frac{a_0}{2}$$$$F(jk\Omega)=\frac{a_k-jb_k}{2},\quad F(-jk\Omega)=\frac{a_k+jb_k}{2},\quad k>0$$
 若写成
 $$a_k\cos(k\Omega t)+b_k\sin(k\Omega t)=A_k\cos(k\Omega t+\varphi_k)$$
 则
