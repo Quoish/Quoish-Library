@@ -16,7 +16,7 @@
 ```
 不过在[论文](https://aclanthology.org/J07-2003.pdf)中提出了一种短语层次的重组机制，可以把「与朝鲜有外交关系」和「是少数国家之一」正确组织，但仍然会得到：
 ```
-「澳大利亚与朝鲜有外交关系，是少数国家之一」
+翻译：Australia has dipl. rels. with North Korea is one of the few countries.
 ```
 这就不能靠`Seq to Word`这样的模式实现了，必须要有`Seq to Seq`。
 ## 编码器-解码器
