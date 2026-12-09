@@ -43,5 +43,34 @@ Seq2Seq 的一次完整工作流程如下所示：
 6. **停止**：输出 `<EOS>` （End of Sequence）或达到长度上限
 
 输入在编码器内部加工，输出在解码器内部推进——两条时间轴不必等长，也不必逐位置对齐。
+```python
+# 编码器：将输入序列压缩为固定维度的上下文向量
+encoder_states, context = encoder(source_tokens)
+
+# 用上下文向量初始化解码器的隐藏状态
+decoder_state = init_decoder(context)
+
+# 将当前 Token 初始化为起始符 <BOS>
+token = BOS
+outputs = []
+
+# 自回归逐步生成，直到输出 <EOS> 或达到最大长度
+while token != EOS and len(outputs) < max_length:
+    # 解码器根据上一步 Token 和解码器隐藏状态，预测下一个 Token 的概率分布
+    logits, decoder_state = decoder(token, decoder_state)
+
+    # 解码策略：贪心（argmax）/ Beam Search / 采样等
+    token = choose(logits)
+
+    # 将生成的 Token 追加到输出序列
+    outputs.append(token)
+```
 ## Teacher-Forcing 机制
+若训练始终使用模型自己的预测，第一个位置产生的错误会改变第二个位置的输入，后面的误差很快叠加，模型很难学到稳定的目标序列规律。
+```
+目标译文：我　喜欢　深度　学习
+一路错下去：我　想　深入　反思
+```
+
+而在监督学习中，训练时我们**已经知道正确的翻译结果**——没有理由不用它。
 ![[seq2seq-autoregressive-error-propagation-hd.png]]
