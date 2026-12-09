@@ -18,7 +18,8 @@
 ```
 翻译：Australia has dipl. rels. with North Korea is one of the few countries.
 ```
-这就不能靠`Seq to Word`这样的模式实现了，必须要有`Seq to Seq`。
+读者还需要自行理解，才能知道`one of the few countries`指的是`Australia`。
+因此，这就不能靠`Seq to Word`这样的模式实现了，必须要有`Seq to Seq`。
 ## 编码器-解码器
-2014 年，Bengio 等人提出用 RNN Encoder–Decoder 学习短语对的条件概率。编码器把源短语压成固定维度的表示，解码器对给定的目标短语打分。这一分数可作为短语式统计机器翻译系统中的新特征，参与整体译文选择。
+2014 年，Bengio 等人提出用 RNN Encoder–Decoder 学习短语对的条件概率。编码器把源短语压成固定维度的表示，解码器对给定的目标短语打分。这一分数可作为短语式统计机器翻译系统中的新特征，参与整体译文选择。[原论文](https://aclanthology.org/D14-1179/)
 论文同时提出了后来称为 GRU 的门控单元。视频先用这项工作说明编码器与解码器怎样配合。
