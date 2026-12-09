@@ -14,7 +14,10 @@
 原句：   澳 洲  是  与     北 韩      有    邦 交     的  少数   国家    之一  。
 翻译：Australia is with North Korea have dipl.res. that few countries one of
 ```
-不过在[论文](https://aclanthology.org/J07-2003.pdf)中提出了一种
+不过在[论文](https://aclanthology.org/J07-2003.pdf)中提出了一种短语层次的重组机制，可以把「与朝鲜有外交关系」和「是少数国家之一」正确组织，但仍然会得到：
+```
+「澳大利亚与朝鲜有外交关系，是少数国家之一」
+```
 这就不能靠`Seq to Word`这样的模式实现了，必须要有`Seq to Seq`。
 ## 编码器-解码器
 2014 年，Bengio 等人提出用 RNN Encoder–Decoder 学习短语对的条件概率。编码器把源短语压成固定维度的表示，解码器对给定的目标短语打分。这一分数可作为短语式统计机器翻译系统中的新特征，参与整体译文选择。
