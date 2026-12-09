@@ -28,4 +28,6 @@
 
 前一个GRU负责编码，后一个GRU负责解码，这就是 RNN Encoder-Decoder。它给短语对计算一个分数，再把分数交给原有的 SMT 系统，帮它从候选结果中选出更合适的翻译。
 此时完整译文仍由SMT系统生成，Encoder-Decoder 只是其中的一个辅助打分模块。
-
+当时谁也不知道，一个为 SMT 打分的辅助模块，后来在整个神经机器翻译时代都具有巨大作用。
+## Seq2Seq
+2014 年同年，来自谷歌的 Ilya Sutskever 等人沿用「先编码、再解码」的思路，把处理对象从短语扩展到了完整句子：相比 RNN Encoder–Decoder 的单层 GRU，编码器和解码器都改用 4 层 LSTM，编码器先读完整个源句，解码器再逐词生成译文——这套架构被称为序列到序列（Sequence-to-Sequence，Seq2Seq）。![[sequence-labeling-vs-seq2seq-translation-hd 1.png]]
