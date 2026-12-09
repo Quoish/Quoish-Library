@@ -32,7 +32,8 @@
 ## Seq2Seq
 2014 年同年，来自谷歌的 Ilya Sutskever 等人沿用「先编码、再解码」的思路，把处理对象从短语扩展到了完整句子：相比 RNN Encoder–Decoder 的单层 GRU，编码器和解码器都改用 4 层 LSTM，编码器先读完整个源句，解码器再逐词生成译文——这套架构被称为序列到序列（Sequence-to-Sequence，Seq2Seq）。
 为什么这里要堆叠 4 层的 LSTM？这实际上就像是堆叠 MLP 的层数一样，深度越深，模型更能够感知到深层的特征信息。下面图中展示了**横向随时间传递、纵向逐层加工**的结构。![[seq2seq-four-layer-lstm-hd.png]]
-Seq2Seq 直接从双语句对中学习生成译文，将原本服务于 SMT 的辅助打分模块，推进为可以独立完成整句翻译的神经网络系统，证明了纯神经网络可以不依赖传统 SMT 独立完成机器翻译任务。![[seq2seq-autoregressive-error-propagation-hd.png]]
+Seq2Seq 直接从双语句对中学习生成译文，将原本服务于 SMT 的辅助打分模块，推进为可以独立完成整句翻译的神经网络系统，证明了纯神经网络可以不依赖传统 SMT 独立完成机器翻译任务。
+
 Seq2Seq 的一次完整工作流程如下所示：
 1. **编码**：读取全部输入 Token，得到最终上下文 \(c\)
 2. **初始化**：用 \(c\) 初始化解码器状态 \(s_0\)
@@ -42,3 +43,5 @@ Seq2Seq 的一次完整工作流程如下所示：
 6. **停止**：输出 `<EOS>` （End of Sequence）或达到长度上限
 
 输入在编码器内部加工，输出在解码器内部推进——两条时间轴不必等长，也不必逐位置对齐。
+## Teacher-Forcing 机制
+![[seq2seq-autoregressive-error-propagation-hd.png]]
