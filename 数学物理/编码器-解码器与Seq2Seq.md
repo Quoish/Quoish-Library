@@ -9,17 +9,18 @@
 翻译中的输出可能对应原文另一位置，也可能结合多个词。源语言词数、目标语言词数和分词粒度都能改变。
 ![[sequence-labeling-vs-seq2seq-translation-hd.png]]
 早期的统计机器翻译（Statistical Machine Translation，SMT）靠的只是依次阅读各个词的含义，然后通过统计数据判断这个词与词表中哪个词意义最相近，然后直接替换，但是语序之类的问题都没有去纠正。
-比如说一个经典例子：
+例如 [Chiang（2007，§1）](https://aclanthology.org/J07-2003.pdf#page=2)讨论的这句话：
 ```
 原句：   澳 洲  是  与     北 韩      有    邦 交     的  少数   国家    之一  。
 翻译：Australia is with North Korea have dipl.res. that few countries one of
 ```
-不过在[论文](https://aclanthology.org/J07-2003.pdf)中提出了一种短语层次的重组机制，可以把「与朝鲜有外交关系」和「是少数国家之一」正确组织，但仍然会得到：
+不过至少在 2000 年代初，短语级统计机器翻译就已经能切分、翻译和重排短语，并用目标语言模型等给候选译文打分。[Koehn 等（2003，§2.1）](https://aclanthology.org/N03-1017.pdf#page=2)的模型就包含短语换序。遇到跨短语的修饰关系时，局部语序可以排得很顺，整句结构仍可能出错。
 ```
 翻译：Australia has dipl. rels. with North Korea is one of the few countries.
 ```
+虽然已经把「与朝鲜有外交关系」和「是少数国家之一」各自排成较自然的英语，但没把前一块放到 `countries` 后面作定语从句。Chiang 用这个例子说明，层次短语规则可以让一个短语包含子短语，从而处理这种跨短语换序。
 读者还需要自行理解，才能知道`one of the few countries`指的是`Australia`。
-因此，这就不能靠`Seq to Word`这样的模式实现了，必须要有`Seq to Seq`。
+因此，翻译需要处理整个输入序列与输出序列之间的对应：译文可以改变片段的位置和长度。这就不能靠`Seq to Word`这样的模式实现了，必须要有`Seq to Seq`。
 ## 编码器-解码器
 2014 年，Bengio 等人提出用 RNN Encoder–Decoder 尝试将 SMT 的那种对应关系直接交给神经网络学习，这篇论文也是 GRU 所提出的地方。[原论文](https://aclanthology.org/D14-1179/)
 他们设置了两个 GRU：
