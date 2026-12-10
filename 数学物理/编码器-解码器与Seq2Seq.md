@@ -92,3 +92,4 @@ while token != EOS and len(outputs) < max_length:
 | `<BOS>` 我 喜欢 深度 学习 | `<EOS>` |
 
 每一个位置上，解码器实际学习的是**根据前面的真实 Token 预测下一个 Token**。
+## 翻转句机制
