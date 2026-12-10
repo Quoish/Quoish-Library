@@ -97,7 +97,7 @@ while token != EOS and len(outputs) < max_length:
 例如输入`I like deep learning`的时候，会依次输入`learning`、`deep`、`like`、`I`。这是因为当时的 RNN 的记忆性能即使有了门控机制，但仍然较差，所以把输入的第一个词最后输进去，输出的第一个词就能最大程度上保留对输入第一个词的记忆。
 ![[seq2seq-source-reversal-dependency-path-hd.png]]
 # 迷你中英翻译模型
-### 1. 数据集：反转源句，加上 BOS 与 EOS
+1. 数据集：反转源句，加上 BOS 与 EOS
 
 ```python
 class TranslationDataset(Dataset):
@@ -136,7 +136,7 @@ class TranslationDataset(Dataset):
         return torch.tensor(source_ids), torch.tensor(target_ids)
 ```
 
-### 2. Encoder、Decoder 与 Seq2Seq
+2. Encoder、Decoder 与 Seq2Seq
 
 ```python
 class Encoder(nn.Module):
