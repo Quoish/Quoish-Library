@@ -93,3 +93,6 @@ while token != EOS and len(outputs) < max_length:
 
 每一个位置上，解码器实际学习的是**根据前面的真实 Token 预测下一个 Token**。
 ## 翻转句机制
+早期 Seq2Seq 在输入原句的时候，其实会把原句翻转一遍再输入进来。
+例如输入`I like deep learning`的时候，会依次输入`learning`、`deep`、`like`、`I`。这是因为当时的 RNN 的记忆性能即使有了门控机制，但仍然较差，所以把输入的第一个词最后输进去，输出的第一个词就能最大程度上保留对输入第一个词的记忆。
+![[seq2seq-source-reversal-dependency-path-hd.png]]
