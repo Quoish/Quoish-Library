@@ -12,6 +12,9 @@ status: 完成
 created: 2026-10-25
 updated: 2026-11-02
 ---
+## 从串行走向并行
+[[注意力机制]]早在 2014/2015 就已经提出，
+2017 年 Google 的[Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 
 导航：[[机器学习与人工智能]]
 
