@@ -30,7 +30,7 @@ Transformer 的原始架构由左侧的 Encoder 和右侧的 Decoder 组成，�
 接下来先暂时忽略内部细节，从 Encoder-Decoder 框架出发，沿着数据流逐步点亮各个模块，观察 Transformer 如何读取输入、理解源序列并生成输出。
 Transformer 与 Seq2Seq 一样，仍然采用 Encoder–Decoder 架构
 
-1. **转换输入 · Embedding**：源序列的 Token 经过 Input Embedding，转换成向量表示。
+1. **转换输入 · Embedding**：源序列的 Token 经过 Input Embedding，转换成向量表示，然后再经过位置编码。
 2. **理解源序列 · Encoder**：为每个输入 Token 生成包含上下文信息的表示。
 3. **生成目标表示 · Decoder**：读取 Encoder 输出，结合已生成的目标前缀，产生当前位置的隐藏表示。
 4. **映射到词表 · Linear**：把隐藏表示映射到词表空间，为每个候选 Token 打分。
