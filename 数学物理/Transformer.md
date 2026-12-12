@@ -38,6 +38,13 @@ Transformer 与 Seq2Seq 一样，仍然采用 Encoder–Decoder 架构
 6. **预测下一个 Token · 自回归**：选出的 Token 加入目标前缀，经 Output Embedding 再次输入 Decoder，重复直到生成 `<EOS>`。
 
 > 整体流程与 Seq2Seq 没有本质区别，真正发生变化的是 Encoder 和 Decoder **内部生成上下文表示的方式**。
+
+# Transformer元件
+## 位置编码
+
+## 缩放点积注意力
+Transformer 架构中最重要的模块就是*缩放点积注意力*（Scaled Dot-Product Attention）。
+![[自注意力机制.png]]
 # 核心图景：位置之间交流，再逐位置加工
 
 Transformer 块的两个主要工作是：**注意力让不同位置交换信息，前馈网络对每个位置的表示做非线性加工**。残差连接保留原有表示，归一化组织信号尺度，位置机制补充顺序信息。
