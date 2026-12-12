@@ -103,9 +103,10 @@ KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会�
 以第 4 步为例，真正需要计算的只有：$$ \mathbf s_4= \frac{q_5 \begin{bmatrix} k_1^\mathsf T& k_2^\mathsf T& k_3^\mathsf T& k_4^\mathsf T \end{bmatrix}} {\sqrt{d_k}}$$随后再聚合 V$$\mathbf{a}_{4}=\mathrm{softmax}(\mathbf{s}_{4}),\quad z_4= \sum_{j=1}^{4}a_{4j}v_j $$观察上面两个公式就能看出，**当前 Token 生成时需要向所有历史 Token 的 K 和 V，但不需要历史 Q。**
 因此若将历史 KV 储存起来：$$ z_t= \operatorname{Softmax} \left( \frac{q_tK_{\mathrm{cache}}^\mathsf T}{\sqrt{d_k}} \right) V_{\mathrm{cache}} $$就能节省大量运算，这是一种用空间换时间的策略。
 无 KV Cache 时，生成$N$个 Token 的累计注意力复杂度为$O(n^3)$，而有了 KV Cache，会降到$O(N^2)$。
-## 多头注意力![[多头注意力.png]]
+## 多头注意力
+![[多头注意力.png]]
 在原版 Transformer 中，实际上使用的并不是单个注意力，而是*多头注意力*（Multi-Head Attention）。所谓多头指的就是同一套输入矩阵，会经过 8 次投影为相互独立的 QKV 矩阵。
-假设词嵌入的维度是$d_{\text{model}}$，输入矩阵即是$X \in$在形成多头注意力前，使用$h$个不同的线性变换$Q_{i},K_{i},V_{i}$，计算每一个$Q_{i},K_{i},V_{i}$的注意力，这被称作一个头
+假设词嵌入的维度是$d_{\text{model}}=512$，输入的语句有 4 个 Token，经过词嵌入以后，输入矩阵即是$X \in \mathbb{R}^{4 \times 512}$。在形成多头注意力前，会把输入矩阵使用$h$个不同的线性变换$Q_{i},K_{i},V_{i}$，计算每一个$Q_{i},K_{i},V_{i}$的注意力，这被称作一个头
 $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
 这每一个头都会捕捉词与词之间不同的相互关系，比如一个头可能专注于捕捉语法关系，另一个头可能专注于捕捉指代关系。
 ![[transformer-multi-head-attention-hd.png]]
