@@ -38,16 +38,11 @@ Transformer 与 Seq2Seq 一样，仍然采用 Encoder–Decoder 架构
 6. **预测下一个 Token · 自回归**：选出的 Token 加入目标前缀，经 Output Embedding 再次输入 Decoder，重复直到生成 `<EOS>`。
 
 > 整体流程与 Seq2Seq 没有本质区别，真正发生变化的是 Encoder 和 Decoder **内部生成上下文表示的方式**。
-
-# Transformer元件
-## 缩放点积注意力
-Transformer 架构中最重要的模块就是*缩放点积注意力*（Scaled Dot-Product Attention）。
-其架构图如下：
-![[自注意力机制.png]]
-注意力机制发挥了什么作用？即是把彼此分离、孤立存在的词嵌入向量转换成彼此交融的信息网络。
+# 缩放点积注意力
+Transformer 架构中注意力机制发挥了什么作用？即是把彼此分离、孤立存在的词嵌入向量转换成彼此交融的信息网络。
 ![[attention-before-after-hd.png]]前一代带[[注意力机制]]的 Seq2Seq 仍然拘泥于 RNN 框架内，先让两个 RNN 分别组织源句和译文前缀的上下文，再通过注意力从源端读取信息。
 而 Transformer 的注意力机制发挥着更加核心的作用，它把源句内部、目标句内部以及两句之间的读取都交给了注意力。
-### QKV 矩阵
+## QKV 矩阵
 ![[qkv-linear-projections-hd.png]]
 注意力模块的输入是经过词嵌入与位置编码的输入矩阵（假设词嵌入维度 $d_{\text{model}}=512$，输入了 4 个Token，那么输入矩阵为$X \in \mathbb{R}^{4 \times 512}$）。
 输入矩阵会经过三个可学习的投影矩阵$W_{Q},W_{K},W_{V}$，分别生成 Q、K、V 矩阵。
@@ -66,7 +61,21 @@ $W_Q,W_K$ 的形状是 $512\times d_k$，$W_V$ 为 $512\times d_v$。同一个�
 - Value 是书籍中实际包含的内容。
 
 关于 KV 分离的问题可以见[[注意力机制#与现代注意力机制的联系]]。
+## 注意力评分
+Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Product Attention）。![[自注意力机制.png]]
+其核心公式为$$\boxed{\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left( \frac{QK^T}{\sqrt{ d_{k} }} \right)V}$$
+该运算可以分为 4 步：
+1. **点积打分。** 计算一个单词的 Query 与所有单词的 Key 的点积，来衡量该单词与各个单词之间的相关性。分数越高，相关性越强。这与余弦相似度的思想类似，只不过余弦相似度还需要除以模长。$$\vec{a}_{i}与\vec{a}_{j}的相关性=\vec{q}_{i}\cdot \vec{k}_{j}$$
+2. **缩放。** 将分数除以 $\sqrt{d_k}$。这是因为若各项独立、$\mathbb{E}(q_{i})=\mathbb{E}(k_{i})=0$且$\mathrm{Var}(q_{i})=\mathrm{Var}(k_{i})=1$（通常在 Norm 层都会这样归一化），则$$\mathrm{Var}(\vec{q}\cdot \vec{k})=\sum_{i=1}^{d_{k}}\mathrm{Var}(q_{i}k_{i})=\sum_{i=1}^{d_{k}}\mathrm{Var}(q_{i})\mathrm{Var}(k_{i})=d_{k}$$这时标准差为 $\sqrt{d_k}$。为了防止分数随维数增大而过度拉开的现象，这一步缩放也相当于是在做归一化，使它标准差变为 1。
+3. **归一化。** 对每个 Query 所能读取的 Key 做 Softmax。每行各自归一化，行和为 1。
+4. **加权读取。** 按图中给出的示意权重，输出为 $h=0.10v_I+0.20v_{\rm love}+0.45v_{\rm deep}+0.25v_{\rm learning}$。一个查询由此生成一行新的向量。
 
+![[self-attention-learning-example-hd.png]]
+## 自注意力与交叉注意力
+在 Encoder 和 Decoder 的第一个注意力中使用的都叫做*自注意力*（Self-Attention）。
+所谓“自”，指的就是计算时采用的 QKV 矩阵都来自于同一个输入矩阵$$Q=XW_Q,\quad K=XW_K,\quad V=XW_V.$$
+而在 Decoder 的第二个注意力中使用的注意力则是*互注意力*（Cross-Attention）。
+这是因为此时使用的 QKV 矩阵的来源不相同，Decoder 的第二个注意力中，KV 矩阵来自于 Encoder 的输出
 # 核心图景：位置之间交流，再逐位置加工
 
 Transformer 块的两个主要工作是：**注意力让不同位置交换信息，前馈网络对每个位置的表示做非线性加工**。残差连接保留原有表示，归一化组织信号尺度，位置机制补充顺序信息。
