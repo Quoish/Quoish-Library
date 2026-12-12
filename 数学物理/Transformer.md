@@ -117,7 +117,8 @@ $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
 而 Transformer 的 Self-Attention 机制存在一个根本缺陷：它天然是置换不变的。如果将输入序列中单词的顺序打乱，Self-Attention 层计算出的输出在内容上不会有任何变化（只是顺序也随之打乱）。因为 Attention 的计算是集合操作，它对输入元素的顺序不敏感。
 模型必须知道单词的位置信息才能理解语言的语义和语法结构。因此必须手动将单词在序列中的位置信息注入到模型中，这就需要*位置编码*（Positional Encoding）。
 ## 三角编码
-在原版 Tran
+在原版 Transformer 中，位置编码的方式是直接加和：$$\text{Input}=\text{TokenEmbedding}+\text{PositionalEncoding}$$
+
 ## RoE编码
 
 # 编码器结构
