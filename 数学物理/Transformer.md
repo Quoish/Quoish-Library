@@ -92,15 +92,12 @@ KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会�
 以翻译「I love deep learning」为例，假设 Decoder 正在逐步生成：$$ [\text{BOS},\text{我},\text{喜欢},\text{深度},\text{学习}]$$
 在自回归推理过程中，随着序列增长，注意力评分矩阵也会不断扩大。
 1. 输入 `<BOS>`，预测「我」：$$S^{(1)}=\frac{1}{\sqrt{ d_{k} }} \begin{pmatrix} q_1k_1^\mathsf T \end{pmatrix}$$
-2. 
+2. 输入 `<BOS> 我`，预测「喜欢」：$$S^{(2)}=\frac{1}{\sqrt{ d_{k} }} \begin{pmatrix} q_1k_1^\mathsf T&-\infty\\ q_2k_1^\mathsf T&q_2k_2^\mathsf T \end{pmatrix}$$
+3. 输入 `<BOS> 我 喜欢`，预测「深度」：$$S^{(3)}=\frac{1}{\sqrt{ d_{k} }} \begin{pmatrix} q_1k_1^\mathsf T&-\infty&-\infty\\ q_2k_1^\mathsf T&q_2k_2^\mathsf T&-\infty\\ q_3k_1^\mathsf T&q_3k_2^\mathsf T&q_3k_3^\mathsf T \end{pmatrix}$$
 
-**第 2 步：输入 `<BOS>` 我，预测「喜欢」**
+可以发现，每增加一个 Token，原来矩阵中的有效评分都不会发生变化，只会新增一行有效评分。
+因为因果掩码禁止历史 Token 访问未来 Token，所以历史位置的输出也不会因为新 Token 的加入而改变，所以**实际上只需要计算最后一行**。
 
-\[ S^{(2)}= \begin{bmatrix} q_1k_1^\mathsf T&-\infty\\ q_2k_1^\mathsf T&q_2k_2^\mathsf T \end{bmatrix} \]
-
-**第 3 步：输入 `<BOS>` 我 喜欢，预测「深度」**
-
-\[ S^{(3)}= \begin{bmatrix} q_1k_1^\mathsf T&-\infty&-\infty\\ q_2k_1^\mathsf T&q_2k_2^\mathsf T&-\infty\\ q_3k_1^\mathsf T&q_3k_2^\mathsf T&q_3k_3^\mathsf T \end{bmatrix} \]
 # 核心图景：位置之间交流，再逐位置加工
 
 Transformer 块的两个主要工作是：**注意力让不同位置交换信息，前馈网络对每个位置的表示做非线性加工**。残差连接保留原有表示，归一化组织信号尺度，位置机制补充顺序信息。
