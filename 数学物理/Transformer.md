@@ -38,7 +38,7 @@ Transformer 与 Seq2Seq 一样，仍然采用 Encoder–Decoder 架构
 6. **预测下一个 Token · 自回归**：选出的 Token 加入目标前缀，经 Output Embedding 再次输入 Decoder，重复直到生成 `<EOS>`。
 
 > 整体流程与 Seq2Seq 没有本质区别，真正发生变化的是 Encoder 和 Decoder **内部生成上下文表示的方式**。
-# 缩放点积注意力
+# 注意力机制
 Transformer 架构中注意力机制发挥了什么作用？即是把彼此分离、孤立存在的词嵌入向量转换成彼此交融的信息网络。
 ![[attention-before-after-hd.png]]前一代带[[注意力机制]]的 Seq2Seq 仍然拘泥于 RNN 框架内，先让两个 RNN 分别组织源句和译文前缀的上下文，再通过注意力从源端读取信息。
 而 Transformer 的注意力机制发挥着更加核心的作用，它把源句内部、目标句内部以及两句之间的读取都交给了注意力。
@@ -61,7 +61,7 @@ $W_Q,W_K$ 的形状是 $512\times d_k$，$W_V$ 为 $512\times d_v$。同一个�
 - Value 是书籍中实际包含的内容。
 
 关于 KV 分离的问题可以见[[注意力机制#与现代注意力机制的联系]]。
-## 注意力评分
+## 缩放点积注意力
 Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Product Attention）。![[自注意力机制.png]]
 其核心公式为$$\boxed{\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left( \frac{QK^T}{\sqrt{ d_{k} }} \right)V}$$
 该运算可以分为 4 步：
@@ -103,6 +103,18 @@ KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会�
 以第 4 步为例，真正需要计算的只有：$$ \mathbf s_4= \frac{q_5 \begin{bmatrix} k_1^\mathsf T& k_2^\mathsf T& k_3^\mathsf T& k_4^\mathsf T \end{bmatrix}} {\sqrt{d_k}}$$随后再聚合 V$$\mathbf{a}_{4}=\mathrm{softmax}(\mathbf{s}_{4}),\quad z_4= \sum_{j=1}^{4}a_{4j}v_j $$观察上面两个公式就能看出，**当前 Token 生成时需要向所有历史 Token 的 K 和 V，但不需要历史 Q。**
 因此若将历史 KV 储存起来：$$ z_t= \operatorname{Softmax} \left( \frac{q_tK_{\mathrm{cache}}^\mathsf T}{\sqrt{d_k}} \right) V_{\mathrm{cache}} $$就能节省大量运算，这是一种用空间换时间的策略。
 无 KV Cache 时，生成$N$个 Token 的累计注意力复杂度为$O(n^3)$，而有了 KV Cache，会降到$O(N^2)$。
+## 多头注意力
+![[transformer-multi-head-attention-hd.png]]
+# 位置编码
+
+## 三角编码
+
+## RoE编码
+
+# 编码器结构
+
+# 解码器结构
+
 
 # 核心图景：位置之间交流，再逐位置加工
 
