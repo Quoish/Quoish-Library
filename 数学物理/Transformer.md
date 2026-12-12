@@ -88,7 +88,19 @@ Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Prod
 ## KV Cache
 KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会被后续 Token 反复使用，因此可以通过缓存 KV 矩阵的信息来节省运算量。
 ![[transformer-kv-cache-comparison-hd.png]]
-可以被复用的 KV 矩阵包含：Encoder 输出的 KV 和 Decoder 掩码自注意力的KV
+可以被复用的 KV 矩阵包含：Encoder 输出的 KV 和 Decoder 掩码自注意力的 KV。
+以翻译「I love deep learning」为例，假设 Decoder 正在逐步生成：$$ [\text{BOS},\text{我},\text{喜欢},\text{深度},\text{学习}]$$
+在自回归推理过程中，随着序列增长，注意力评分矩阵也会不断扩大。
+1. 输入 `<BOS>`，预测「我」：$$S^{(1)}=\frac{1}{\sqrt{ d_{k} }} \begin{pmatrix} q_1k_1^\mathsf T \end{pmatrix}$$
+2. 
+
+**第 2 步：输入 `<BOS>` 我，预测「喜欢」**
+
+\[ S^{(2)}= \begin{bmatrix} q_1k_1^\mathsf T&-\infty\\ q_2k_1^\mathsf T&q_2k_2^\mathsf T \end{bmatrix} \]
+
+**第 3 步：输入 `<BOS>` 我 喜欢，预测「深度」**
+
+\[ S^{(3)}= \begin{bmatrix} q_1k_1^\mathsf T&-\infty&-\infty\\ q_2k_1^\mathsf T&q_2k_2^\mathsf T&-\infty\\ q_3k_1^\mathsf T&q_3k_2^\mathsf T&q_3k_3^\mathsf T \end{bmatrix} \]
 # 核心图景：位置之间交流，再逐位置加工
 
 Transformer 块的两个主要工作是：**注意力让不同位置交换信息，前馈网络对每个位置的表示做非线性加工**。残差连接保留原有表示，归一化组织信号尺度，位置机制补充顺序信息。
