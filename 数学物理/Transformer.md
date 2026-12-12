@@ -125,9 +125,29 @@ $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
 对于序列中处于位置 $\text{pos}$ 的单词，其位置编码是一个 $d_{\text{model}}$ 维的向量（与词嵌入的维度相同）。这个向量第 $i$ 个维度的值计算公式如下（$0\leq i < d_{\text{{model}}}/2$）：$$\text{PE}_{(\text{pos},2i)}=\sin\left( \frac{\text{pos}}{10000^{2i/d_{\text{model}}}} \right)$$
 $$\text{PE}_{(\text{pos},2i)}=\cos\left( \frac{\text{pos}}{10000^{2i/d_{\text{model}}}} \right)$$
 即，位置编码向量的偶数维度（0, 2, 4, ...）使用正弦函数，奇数维度（1, 3, 5, ...）使用余弦函数。每个维度对应一个不同频率的正弦/余弦曲线。随着维度索引 $i$ 的增大，频率在几何地减小。
+下面的图展示了$d_{\text{model}}=8,\text{pos}=3$的情况。
 ![[positional-encoding-light 1.png]]
+这相当于是一个不同频率的波形，它可以表示高频或低频的信号。比如说低维代表“词语间的临近”，高维代表“句子间的临近”。
+使用三角函数编码还有个好处是：对于任意固定的偏移量 $k$，位置 $pos + k$ 的位置编码可以表示为位置 $pos$ 的位置编码的线性函数。
+$$
+    \begin{bmatrix}
+    \text{PE}_{(\text{pos}+k, 2i)} \\
+    \text{PE}_{(\text{pos}+k, 2i+1)}
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+    \cos(k \cdot \omega_i) & \sin(k \cdot \omega_i) \\
+    -\sin(k \cdot \omega_i) & \cos(k \cdot \omega_i)
+    \end{bmatrix}
+    \cdot
+    \begin{bmatrix}
+    \text{PE}_{(\text{pos}, 2i)} \\
+    \text{PE}_{(\text{pos}, 2i+1)}
+    \end{bmatrix}
+    $$
 
-## RoE编码
+这是一个不依赖于 $pos$ 的线性变换矩阵，模型可以学会这个变换，从而轻松理解“偏移 $k$”这个概念。
+## RoPE编码
 
 # 编码器结构
 
