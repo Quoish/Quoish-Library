@@ -79,8 +79,11 @@ Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Prod
 ## 掩码自注意力
 掩码自注意力相比普通的自注意力就是增添了一个掩码矩阵$M$，即$$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(  \frac{QK^T +M}{\sqrt{ d_{k} }}   \right)$$具体来说，$M$矩阵是一个上三角全部为负无穷的方阵，维度是句子长度（以之前的例子$Q,K \in \mathbb{R}^{4\times d_{k}},M \in \mathbb{R}^{4\times {4}}$）。![[Pasted image 20261212173733.png]]
 为什么 Decoder 需要加这层掩码？因为训练时，在 Teacher Forcing 下，Decoder 得到的直接是完整的句子，若是模型提前就知道了下一个句子是什么，那训练其实是毫无意义的。
+在训练翻译“I love deep ”的时候，Decoder是将 Teacher 序列`<BOS>我 喜欢 深度 学习`经过投影和因果掩码，得到$qk^T$意义上的`<BOS>`、`<BOS>我`、`<BOS>我喜欢`、`<BOS>我爱你`评分矩阵。
+这些评分经过同一个系统（共享同一批参数）得到 4 个预测字，然后再和`我`、`喜欢`、`深度`、`学习`、`<EOS>`计算出 5 个交叉熵损失，然后再将 5 个损失做平均得到最终的损失。
+之所以可以这样并行训练，是因为**因果系统并非必然是递推系统**。
 ![[Pasted image 20261212172448.png]]
-
+而在推理阶段，因为没有 Teacher 提供标准答案了，
 ![[transformer-autoregressive-decoding-hd.png]]
 # 核心图景：位置之间交流，再逐位置加工
 
