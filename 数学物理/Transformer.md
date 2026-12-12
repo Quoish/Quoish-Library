@@ -78,7 +78,7 @@ Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Prod
 这是因为此时使用的 QKV 矩阵的来源不相同，Decoder 的第二个注意力中，KV 矩阵来自于 Encoder 的输出$X_{E}$，Q 矩阵则来自 Decoder 的第一个注意力输出 $H_{D}$，即$$Q=H_{D}W_Q,\quad K=X_{E}W_K,\quad V=X_{E}W_V.$$为什么要这样安排后续讲 Decoder 架构的时候会提。
 ## 掩码自注意力
 掩码自注意力相比普通的自注意力就是增添了一个掩码矩阵$M$，即$$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(  \frac{QK^T +M}{\sqrt{ d_{k} }}   \right)$$具体来说，$M$矩阵是一个上三角全部为负无穷的矩阵。![[transformer-causal-mask-hd.png]]
-为什么 Decoder 需要加这层掩码？因为在
+为什么 Decoder 需要加这层掩码？因为在训练时，
 ![[transformer-autoregressive-decoding-hd.png]]
 # 核心图景：位置之间交流，再逐位置加工
 
