@@ -86,6 +86,7 @@ Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Prod
 而在推理阶段，因为没有 Teacher 提供标准答案了，只能将上一次自己输出的序列当做这一轮的输入，这就是所谓*自回归*。
 ![[transformer-autoregressive-decoding-hd.png]]
 ## KV Cache
+KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会被后续 Token 反复使用，因此可以通过缓存 KV 矩阵的信息来节省运算量。
 
 # 核心图景：位置之间交流，再逐位置加工
 
