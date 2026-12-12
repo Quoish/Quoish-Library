@@ -109,10 +109,10 @@ KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会�
 假设词嵌入的维度是$d_{\text{model}}=512$，输入的语句有 4 个 Token，经过词嵌入以后，输入矩阵即是$X \in \mathbb{R}^{4 \times 512}$。在形成多头注意力前，会把输入矩阵拆成$h=8$份，每一份为$X_{i} \in \mathbb{R}^{4 \times 64}$，然后经过$h=8$个不同的线性变换，得到$Q_{i},K_{i},V_{i} \in \mathbb{R}^{4 \times 64}$，计算每一个$Q_{i},K_{i},V_{i}$的注意力，这被称作一个头
 $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
 各个头的形状为$\text{head}_{i} \in \mathbb{R}^{4 \times 64}$。这每一个头都会捕捉词与词之间不同的相互关系，比如一个头可能专注于捕捉语法关系，另一个头可能专注于捕捉指代关系。就类似于[[卷积神经网络]]里对不同特征图的提取过程。
-为了使得输出与输入一样都是$\mathbb{R}^{4 \times 512}$，就需要将这些头拼接起来$$\mathrm{MultiHead}(Q,K,V)=\mathrm{Concat}(\mathrm{head}_{1},\dots,\mathrm{head}_{h})W^O$$单纯拼起来仍然衔接的不够自然，所以再添加了一个可学习的输出映射$W_{O} \in \mathbb{R}^{512 \times 512}$，将各个特征更加平滑地
+为了使得输出与输入一样都是$\mathbb{R}^{4 \times 512}$，就需要将这些头拼接起来$$\mathrm{MultiHead}(Q,K,V)=\mathrm{Concat}(\mathrm{head}_{1},\dots,\mathrm{head}_{h})W^O$$单纯拼起来仍然衔接的不够自然，所以再添加了一个可学习的输出映射$W_{O} \in \mathbb{R}^{512 \times 512}$，将各个特征更加平滑地融合在一起，最终输出$O \in \mathbb{R}^{4 \times 512}$。
 ![[transformer-multi-head-attention-hd.png]]
 # 位置编码
-
+自然语言存在位置信息。“狗咬人”和“：
 ## 三角编码
 
 ## RoE编码
