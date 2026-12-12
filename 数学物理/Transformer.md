@@ -125,7 +125,7 @@ $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
 对于序列中处于位置 $\text{pos}$ 的单词，其位置编码是一个 $d_{\text{model}}$ 维的向量（与词嵌入的维度相同）。这个向量第 $i$ 个维度的值计算公式如下（$0\leq i < d_{\text{{model}}}/2$）：$$\text{PE}_{(\text{pos},2i)}=\sin\left( \frac{\text{pos}}{10000^{2i/d_{\text{model}}}} \right)$$
 $$\text{PE}_{(\text{pos},2i)}=\cos\left( \frac{\text{pos}}{10000^{2i/d_{\text{model}}}} \right)$$
 即，位置编码向量的偶数维度（0, 2, 4, ...）使用正弦函数，奇数维度（1, 3, 5, ...）使用余弦函数。每个维度对应一个不同频率的正弦/余弦曲线。随着维度索引 $i$ 的增大，频率在几何地减小。
-![[positional-encoding-light.png]]
+![[positional-encoding-light 1.png]]
 
 ## RoE编码
 
