@@ -112,7 +112,8 @@ $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
 为了使得输出与输入一样都是$\mathbb{R}^{4 \times 512}$，就需要将这些头拼接起来$$\mathrm{MultiHead}(Q,K,V)=\mathrm{Concat}(\mathrm{head}_{1},\dots,\mathrm{head}_{h})W^O$$单纯拼起来仍然衔接的不够自然，所以再添加了一个可学习的输出映射$W_{O} \in \mathbb{R}^{512 \times 512}$，将各个特征更加平滑地融合在一起，最终输出$O \in \mathbb{R}^{4 \times 512}$。
 ![[transformer-multi-head-attention-hd.png]]
 # 位置编码
-自然语言存在位置信息。“狗咬人”和“：
+自然语言存在位置信息。“狗咬人”和”人咬狗“的词嵌入信息相似，但仅仅是因为顺序的不同就导致语义大相径庭。
+在 RNN 中，因为网络串行计算的过程天然包含着先后关系的位置信息。而在 Transformer 里，因为这种先后关系被舍弃掉了，所以必须在内容之外给模型提供位置
 ## 三角编码
 
 ## RoE编码
