@@ -100,8 +100,9 @@ KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会�
 
 可以发现，每增加一个 Token，原来矩阵中的有效评分都不会发生变化，只会新增一行有效评分。
 因为因果掩码禁止历史 Token 访问未来 Token，所以历史位置的输出也不会因为新 Token 的加入而改变，所以**实际上只需要计算最后一行**。
-以第 4 步为例，真正需要计算的只有：$$ \mathbf s_4= \frac{q_5 \begin{bmatrix} k_1^\mathsf T& k_2^\mathsf T& k_3^\mathsf T& k_4^\mathsf T \end{bmatrix}} {\sqrt{d_k}}$$随后再聚合 V$$\mathbf{a}_{4}=\mathrm{softmax}(\mathbf{s}_{4}),\quad z_4= \sum_{j=1}^{4}a_{4j}v_j $$
-
+以第 4 步为例，真正需要计算的只有：$$ \mathbf s_4= \frac{q_5 \begin{bmatrix} k_1^\mathsf T& k_2^\mathsf T& k_3^\mathsf T& k_4^\mathsf T \end{bmatrix}} {\sqrt{d_k}}$$随后再聚合 V$$\mathbf{a}_{4}=\mathrm{softmax}(\mathbf{s}_{4}),\quad z_4= \sum_{j=1}^{4}a_{4j}v_j $$观察上面两个公式就能看出，**当前 Token 生成时需要向所有历史 Token 的 K 和 V，但不需要历史 Q。**
+因此若将历史 KV 储存起来：$$ z_t= \operatorname{Softmax} \left( \frac{q_tK_{\mathrm{cache}}^\mathsf T}{\sqrt{d_k}} \right) V_{\mathrm{cache}} $$就能节省大量运算，这是一种用空间换时间的策略。
+无 KV Cache 时，生成$N$个 Token 的累计注意力复杂度为$O(n^3)$，而有了 KV Cache，会降到$O(N^2)$。
 
 # 核心图景：位置之间交流，再逐位置加工
 
