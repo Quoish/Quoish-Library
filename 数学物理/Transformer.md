@@ -87,7 +87,8 @@ Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Prod
 ![[transformer-autoregressive-decoding-hd.png]]
 ## KV Cache
 KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会被后续 Token 反复使用，因此可以通过缓存 KV 矩阵的信息来节省运算量。
-
+![[transformer-kv-cache-comparison-hd.png]]
+可以被复用的 KV 矩阵包含：Encoder 输出的 KV 和 Decoder 掩码自注意力的KV
 # 核心图景：位置之间交流，再逐位置加工
 
 Transformer 块的两个主要工作是：**注意力让不同位置交换信息，前馈网络对每个位置的表示做非线性加工**。残差连接保留原有表示，归一化组织信号尺度，位置机制补充顺序信息。
