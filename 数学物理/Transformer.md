@@ -108,7 +108,8 @@ KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会�
 在原版 Transformer 中，实际上使用的并不是单个注意力，而是*多头注意力*（Multi-Head Attention）。所谓多头指的就是同一套输入矩阵，会经过 8 次投影为相互独立的 QKV 矩阵。
 假设词嵌入的维度是$d_{\text{model}}=512$，输入的语句有 4 个 Token，经过词嵌入以后，输入矩阵即是$X \in \mathbb{R}^{4 \times 512}$。在形成多头注意力前，会把输入矩阵拆成$h=8$份，每一份为$X_{i} \in \mathbb{R}^{4 \times 64}$，然后经过$h=8$个不同的线性变换，得到$Q_{i},K_{i},V_{i} \in \mathbb{R}^{4 \times 64}$，计算每一个$Q_{i},K_{i},V_{i}$的注意力，这被称作一个头
 $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
-各个头的形状为$\text{head}_{i} \in \mathbb{R}^{4 \times 64}$.这每一个头都会捕捉词与词之间不同的相互关系，比如一个头可能专注于捕捉语法关系，另一个头可能专注于捕捉指代关系。
+各个头的形状为$\text{head}_{i} \in \mathbb{R}^{4 \times 64}$。这每一个头都会捕捉词与词之间不同的相互关系，比如一个头可能专注于捕捉语法关系，另一个头可能专注于捕捉指代关系。就类似于[[卷积神经网络]]里对不同特征图的提取过程。
+为了使得输出与输入一样都是$\mathbb{R}^{}$
 ![[transformer-multi-head-attention-hd.png]]
 # 位置编码
 
