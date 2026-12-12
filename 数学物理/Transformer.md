@@ -75,7 +75,9 @@ Transformer 的注意力评分被称为*缩放点积注意力*（Scaled Dot-Prod
 在 Encoder 和 Decoder 的第一个注意力中使用的都叫做*自注意力*（Self-Attention）。
 所谓“自”，指的就是计算时采用的 QKV 矩阵都来自于同一个输入矩阵$$Q=XW_Q,\quad K=XW_K,\quad V=XW_V.$$
 而在 Decoder 的第二个注意力中使用的注意力则是*互注意力*（Cross-Attention）。
-这是因为此时使用的 QKV 矩阵的来源不相同，Decoder 的第二个注意力中，KV 矩阵来自于 Encoder 的输出
+这是因为此时使用的 QKV 矩阵的来源不相同，Decoder 的第二个注意力中，KV 矩阵来自于 Encoder 的输出$X_{E}$，Q 矩阵则来自 Decoder 的第一个注意力输出 $H_{D}$，即$$Q=H_{D}W_Q,\quad K=X_{E}W_K,\quad V=X_{E}W_V.$$为什么要这样安排后续讲 Decoder 架构的时候会提。
+## 掩码自注意力
+
 # 核心图景：位置之间交流，再逐位置加工
 
 Transformer 块的两个主要工作是：**注意力让不同位置交换信息，前馈网络对每个位置的表示做非线性加工**。残差连接保留原有表示，归一化组织信号尺度，位置机制补充顺序信息。
