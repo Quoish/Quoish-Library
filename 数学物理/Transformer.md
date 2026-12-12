@@ -105,7 +105,7 @@ KV Cache 指的是：在自回归推理过程中，历史 Token 的 K 和 V 会�
 无 KV Cache 时，生成$N$个 Token 的累计注意力复杂度为$O(n^3)$，而有了 KV Cache，会降到$O(N^2)$。
 ## 多头注意力![[多头注意力.png]]
 在原版 Transformer 中，实际上使用的并不是单个注意力，而是*多头注意力*（Multi-Head Attention）。所谓多头指的就是同一套输入矩阵，会经过 8 次投影为相互独立的 QKV 矩阵。
-使用$h$个不同的线性变换$Q_{i},K_{i},V_{i}$，计算每一个$Q_{i},K_{i},V_{i}$的注意力，这被称作一个头
+假设词嵌入的维度是$d_{\text{model}}$，输入矩阵即是$X \in$在形成多头注意力前，使用$h$个不同的线性变换$Q_{i},K_{i},V_{i}$，计算每一个$Q_{i},K_{i},V_{i}$的注意力，这被称作一个头
 $$\mathrm{head}_{i}=\mathrm{Attention}(Q_{i},K_{i},V_{i})$$
 这每一个头都会捕捉词与词之间不同的相互关系，比如一个头可能专注于捕捉语法关系，另一个头可能专注于捕捉指代关系。
 ![[transformer-multi-head-attention-hd.png]]
