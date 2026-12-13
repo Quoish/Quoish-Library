@@ -173,7 +173,7 @@ $$
  R_i= \begin{pmatrix} R(i\theta_0)&0&\cdots&0\\ 0&R(i\theta_1)&\cdots&0\\ \vdots&\vdots&\ddots&\vdots\\ 0&0&\cdots&R(i\theta_{d/2-1}) \end{pmatrix}$$
 
 在自然语言中，相对位置往往比绝对位置更具有语义价值。RoPE 编码天然地可以表达相对位置，三角编码虽然也具有这种性质，但 RoPE 使得内容关系与位置关系之间的分离变得更加地直观。
-此外，RoPE 不改变向量模长，将会更
+此外，RoPE 不改变向量模长，模型将更容易学习位置特征。
 # 编码器结构
 
 # 解码器结构
