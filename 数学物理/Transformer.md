@@ -232,7 +232,7 @@ $$
 | Top-K，$K=3$    | 选择概率大小排名前$K$名中随机一个  |
 | Top-P，$p=0.85$ | 选择顺序累计概率达到阈值的词中随机一个 |
 ## 训练的并行与推理的串行
-
+![[teacher-forcing-vs-kv-cache-hd.png]]
 推理模型下因为没有 Teacher Forcing 提前给好标准答案，只能自回归生成，所以只能是并行计算。
 ## 批次训练的填充问题
 ![[transformer-batch-padding-hd.png]]
