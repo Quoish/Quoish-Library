@@ -164,7 +164,11 @@ $$
 | 相对位置偏置    | T5          | 根据相对距离修改评分  |
 | 旋转位置编码    | RoFormer    | 旋转 Q、K 特征向量 |
 2021 年，苏剑林团队在[RoFormer 论文](https://arxiv.org/abs/2104.09864)中提出了*RoPE*（Rotary Position Embedding，旋转位置编码），当代的许多大模型使用的位置编码都已经是这个了。
-
+作者希望找到两个函数$$q_{i}=f_{q}(x_{i},i),\quad k_{j}=f_{k}(x_{j},j)$$使得它们的内积满足$$\langle q_{i},k_{j} \rangle=g(x_{i},x_{j},i-j) $$
+以二维向量为例，旋转矩阵可以满足这样的要求$$R_{i}=\begin{pmatrix}
+\cos i\theta & -\sin i\theta \\
+\sin i\theta & \cos i\theta
+\end{pmatrix}$$于是$$(R_{i}q_{i})^T(R_{j}k_{j})=q_{i}^TR_{i-j}k_{j}$$
 # 编码器结构
 
 # 解码器结构
