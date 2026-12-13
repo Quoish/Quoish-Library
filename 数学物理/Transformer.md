@@ -176,15 +176,16 @@ $$
 此外，RoPE 不改变向量模长，模型将更容易学习位置特征。
 # 编码器结构
 接下来从整体来观察 Transformer 架构。
-![[Transformer模型架构.png]]
-## 词嵌入与位置编码![[embedding-position-hd.png]]
+## 词嵌入与位置编码
+![[embedding-position-hd.png]]
 每个 token 经词嵌入和位置编码得到一行向量，叠在一起就是
 $$
 X^{(0)}=E+P\in\mathbb R^{N\times d_{\rm model}} .
 $$
 以原论文基础模型为例，$d_{\rm model}=512$，上图对应 $11\times512$。
 若一次处理 $B$ 个样本，按批维在前记录为 $(B,N,512)$。位置编码在相同位置上可跨样本广播。
-## 多头注意力![[multi-head-self-attention-hd.png]]
+## 多头注意力
+![[multi-head-self-attention-hd.png]]
 观察`it`开始时它带有自身词义和位置。自注意力根据`it`的查询从 `animal`、`was`、`tired` 等位置读取内容，经过分头计算、拼接和投影后仍回到原来的行，各个信息来源就混合在一起了。
 ## 残差连接和归一化
 ![[transformer-add-norm-hd.png]]
@@ -194,8 +195,13 @@ $$
 先通过升维让模型学习到更多的特征，然后再降维把形状变回来不让参数过度膨胀。
 以行向量为例，$W_1$ 为 $512\times2048$，$W_2$ 为 $2048\times512$。第一层为特征组合提供更宽的中间空间，激活函数引入非线性，第二层投回残差相加所需的宽度。若两次线性变换之间省去非线性，它们可以合并成一个仿射变换。
 # 解码器结构
+解码器在训练阶段是在 Teacher Forcing 下并行训练的。
+
 ## 掩码多头注意力
-掩码自注意力先整理目标前缀
+![[decoder-masked-attention-hd.png]]掩码自注意力先整理目标前缀
+## 交叉注意力
+![[cross-attention-hd.png]]
+交叉注意力中，Encoder 提供 KV，Decoder 提供 Q。
 
 # 核心图景：位置之间交流，再逐位置加工
 
