@@ -168,7 +168,7 @@ $$
 以二维向量为例，旋转矩阵刚好可以满足这样的要求$$R_{i}=\begin{pmatrix}
 \cos i\theta & -\sin i\theta \\
 \sin i\theta & \cos i\theta
-\end{pmatrix}$$于是$$(R_{i}q_{i})^T(R_{j}k_{j})=q_{i}^TR_{i-j}k_{j}$$对于高维空间（必须是偶数维空间）来说，拥有正交性的旋转矩阵即是分块对角矩阵：
+\end{pmatrix}$$于是$$(R_{i}q_{i})^T(R_{j}k_{j})=q_{i}^TR_{j-i}k_{j}$$对于高维空间（必须是偶数维空间）来说，拥有正交性的旋转矩阵即是分块对角矩阵：
 $$
  R_i= \begin{pmatrix} R(i\theta_0)&0&\cdots&0\\ 0&R(i\theta_1)&\cdots&0\\ \vdots&\vdots&\ddots&\vdots\\ 0&0&\cdots&R(i\theta_{d/2-1}) \end{pmatrix}$$
 
